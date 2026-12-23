@@ -2,6 +2,7 @@ name: Quest APK
 on:
   push:
     branches: [deep]
+    paths: ["export_presets.cfg"]
   workflow_dispatch:
 
 permissions:
