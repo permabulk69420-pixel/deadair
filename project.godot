@@ -1,0 +1,99 @@
+; Engine configuration file.
+
+config_version=5
+
+[application]
+
+config/name="Hadal"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/show_image=false
+
+[audio]
+
+driver/output_latency=15
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=1280
+
+[physics]
+
+common/physics_ticks_per_second=72
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.004, 0.005, 0.006, 1)
+anti_aliasing/quality/msaa_3d=2
+
+[xr]
+
+openxr/enabled=true
+openxr/default_action_map="res://openxr_action_map.tres"
+openxr/reference_space=2
+openxr/foveation_level=2
+openxr/foveation_eye_tracked=false
+openxr/startup_alert=false
+openxr/extensions/hand_tracking=false
+shaders/enabled=true
+
+[shader_globals]
+
+sub_pos={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+lamp_l={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+lamp_r={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+lamp_dir={
+"type": "vec3",
+"value": Vector3(0, 0, -1)
+}
+lamp_pow={
+"type": "float",
+"value": 0.0
+}
+murk={
+"type": "float",
+"value": 1.0
+}
+pulse={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+other={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+other_col={
+"type": "vec3",
+"value": Vector3(1, 1, 1)
+}
+cabin_col={
+"type": "vec3",
+"value": Vector3(0.6, 0.45, 0.3)
+}
+glow_col={
+"type": "vec3",
+"value": Vector3(0.4, 0.8, 0.7)
+}
+day_col={
+"type": "vec3",
+"value": Vector3(0.5, 0.9, 1)
+}
+sub_inv={
+"type": "mat4",
+"value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+}
