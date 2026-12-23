@@ -130,5 +130,73 @@
  "home2": {
   "text": "What do you mean, I told you to stay still?",
   "seconds": 2.237
+ },
+ "nag_look": {
+  "text": "Have a look around. No rush.",
+  "seconds": 1.897
+ },
+ "nag_far": {
+  "text": "You're drifting off a bit. The lights are behind you.",
+  "seconds": 3.404
+ },
+ "bump1": {
+  "text": "Careful. That's the only glass you've got.",
+  "seconds": 2.999
+ },
+ "air_low": {
+  "text": "Air's getting low. Start thinking about home.",
+  "seconds": 3.334
+ },
+ "sample_more": {
+  "text": "Two more of those, if you don't mind.",
+  "seconds": 2.022
+ },
+ "beacon1": {
+  "text": "Small detour first. I lost a beacon down there, by the old whale bones. Fetch it, and I'll buy you a beer.",
+  "seconds": 6.836
+ },
+ "bones1": {
+  "text": "Look at the size of her. She'll feed this whole patch for fifty years.",
+  "seconds": 4.199
+ },
+ "beacon2": {
+  "text": "There, it's blinking. Grab it with the claw.",
+  "seconds": 2.472
+ },
+ "beacon_ok": {
+  "text": "Got it. I owe you a beer.",
+  "seconds": 2.354
+ },
+ "wreckway1": {
+  "text": "Right. The Halcyon. Keep the bones behind you, and follow the sonar.",
+  "seconds": 4.856
+ },
+ "find_manta": {
+  "text": "Mantas. Keep still, and they'll come and have a look at you.",
+  "seconds": 2.932
+ },
+ "find_turtle": {
+  "text": "Hello, old girl. She's been here longer than I have.",
+  "seconds": 3.037
+ },
+ "find_jelly": {
+  "text": "Jellies. Go right through the middle of them. They can't hurt you in there.",
+  "seconds": 4.781
+ },
+ "find_deepjelly": {
+  "text": "Those red ones light up when they're frightened. Same as us, I suppose.",
+  "seconds": 4.414
+ },
+ "find_squid": {
+  "text": "Squid. Nosy things. They'll follow you for a bit.",
+  "seconds": 3.981
+ },
+ "find_arch": {
+  "text": "Through the arch, if you're feeling brave.",
+  "seconds": 2.202
+ },
+ "hover1": {
+  "text": "You can let go of everything, you know. She'll just hang there.",
+  "seconds": 3.047
  }
 }

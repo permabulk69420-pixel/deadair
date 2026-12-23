@@ -22,6 +22,11 @@ var _path := Curve3D.new()
 var _done := false
 var _hunting := false
 var _s := 0.0
+var _clock := 0.0
+var _stare := 0.0                             ## how long it has been looking at you
+var _turned := 0.0
+var _meet := 0.0                              ## how far along its path you are
+const STARE := 5.0
 
 
 func setup(s: Sound, o: Ocean, b: Boat) -> void:
@@ -77,6 +82,8 @@ func _machine(root: Node3D) -> void:
 	for s in _segs:
 		s.reparent(self, true)
 		s.visible = false
+	for s in _segs:
+		AlienLook.glow(s, 2.2)
 	for r in _ribs:
 		AlienLook.glow(r, 0.02)
 
@@ -118,21 +125,34 @@ func seek(target: Vector3) -> void:
 	_done = false
 	_hunting = true
 	_s = 0.0
+	_stare = 0.0
+	_turned = 0.0
 	_trail.clear()
 	_path = Curve3D.new()
-	# up out of the hole, over to the wreck, slowly past your nose, round behind, and away
-	var f := boat.global_transform.basis * Vector3.FORWARD
-	var r := boat.global_transform.basis * Vector3.RIGHT
-	var clear_ := func(p: Vector3) -> Vector3: return Vector3(p.x, maxf(p.y, ocean.bed.ground(p.x, p.z) + 4.5), p.z)
-	var pts := [pit + Vector3(0, 30, 0), pit.lerp(target, 0.5) + Vector3(10, 30, 0), target + f * 44.0 + r * 34.0 + Vector3.UP * 10.0,
-		target + f * 17.0 + r * 20.0 + Vector3.UP * 3.0, target + f * 9.0 + r * 2.0 + Vector3.UP * 1.8, target + f * 11.0 - r * 16.0 + Vector3.UP * 4.0,
-		target - f * 14.0 - r * 18.0 + Vector3.UP * 7.0, target - f * 20.0 + r * 12.0 + Vector3.UP * 9.0, target + f * 30.0 + r * 60.0 + Vector3.UP * 14.0, pit + Vector3(20, 40, 0)]
+	# up out of the hole, over to the wreck, slowly right past the glass, round behind, and away
+	var face := Basis(Vector3.UP, boat.drift_yaw if boat.drift.is_finite() else boat.yaw)
+	if boat.drift.is_finite():
+		target = boat.drift
+	var f := face * Vector3.FORWARD
+	var r := face * Vector3.RIGHT
+	var nose := target + Vector3.UP * 1.5
+	var pts := [pit + Vector3(0, 30, 0), pit.lerp(target, 0.5) + Vector3(10, 34, 0), target + f * 46.0 + r * 26.0 + Vector3.UP * 16.0,
+		target + f * 24.0 + r * 19.0 + Vector3.UP * 13.0, nose + f * 11.0 + r * 9.5 + Vector3.UP * 4.0, nose + f * 5.6 + r * 0.4 + Vector3.UP * 0.3,
+		nose + f * 7.5 - r * 7.5 + Vector3.UP * 2.6, target + f * 6.0 - r * 19.0 + Vector3.UP * 12.0,
+		target - f * 14.0 - r * 16.0 + Vector3.UP * 13.0, target - f * 20.0 + r * 12.0 + Vector3.UP * 13.0, target + f * 30.0 + r * 60.0 + Vector3.UP * 20.0, pit + Vector3(20, 40, 0)]
+	var clear_ := func(p: Vector3) -> Vector3:
+		for k in 14:
+			if ocean.bed.push_out(p, 1.7).depth <= 0.0:
+				break
+			p.y += 1.0
+		return p
 	for i in pts.size():
 		var p: Vector3 = clear_.call(pts[i])
 		var a: Vector3 = pts[maxi(i - 1, 0)]
 		var b: Vector3 = pts[mini(i + 1, pts.size() - 1)]
 		var tan_ := (b - a) * 0.16
 		_path.add_point(p, -tan_, tan_)
+	_meet = _path.get_closest_offset(clear_.call(nose + f * 5.6 + r * 0.4 + Vector3.UP * 0.3))
 
 
 func passed() -> bool:
@@ -154,8 +174,14 @@ func _seeker(dt: float) -> void:
 	var head := _path.sample_baked(minf(_s, len_))
 	var near := head.distance_to(boat.global_position)
 	# it slows right down to look at you
-	_s += dt * lerpf(2.6, 9.0, smoothstep(9.0, 40.0, near))
-	if _s > len_ * 0.78:
+	var speed := lerpf(2.1, 10.0, smoothstep(9.0, 40.0, near))
+	# nose to nose, it stops, and turns its light on you
+	if _stare < STARE and _s >= _meet - 0.8:
+		_stare += dt
+		speed = 0.12
+	_turned = move_toward(_turned, 1.0 if _stare > 0.0 and _stare < STARE else 0.0, dt * 0.8)
+	_s += dt * speed
+	if _s > _meet + 11.0:
 		_done = true
 	for i in _segs.size():
 		var at := clampf(_s - _gaps[i], 0.0, len_)
@@ -166,9 +192,15 @@ func _seeker(dt: float) -> void:
 		_segs[i].visible = _s - _gaps[i] > 0.0 and _s < len_
 		if p.distance_to(q) > 0.01:
 			_segs[i].global_transform = Transform3D(Basis.looking_at(q - p), p)
-	var eye := _segs[0].global_position
+			if i < 3 and _turned > 0.0:
+				var to := (boat.global_transform * Vector3(0, 1.5, 0) - p).normalized()
+				var k: float = smoothstep(0.0, 1.0, _turned) * [0.92, 0.45, 0.15][i]
+				_segs[i].global_transform = Transform3D(Basis.looking_at(((q - p).normalized().slerp(to, k))), p)
+	var eye := _segs[0].global_transform * Vector3(0, 0, -2.3)
+	if _stare > 1.2 and _stare - dt <= 1.2:
+		sound.event("SEEKER_CALL", eye, 1.0)
 	var look := 1.0 if _s < len_ else 0.0
-	boat.other = Vector4(eye.x, eye.y, eye.z, 9.0 * look)
+	boat.other = Vector4(eye.x, eye.y, eye.z, lerpf(9.0, 13.0, _turned) * look)
 	boat.other_col = Vector3(0.75, 0.95, 1.0)
 	sound.loop("SEEKER", eye, look, clampf(1.0 - near / 40.0, 0.0, 1.0))
 	if _seek_t - dt < 6.0 and _seek_t >= 6.0:
@@ -184,6 +216,12 @@ func tick(dt: float) -> void:
 	if _waking and _awake < 1.0:
 		_awake = minf(1.0, _awake + dt / 12.0)
 		for i in _ribs.size():
-			AlienLook.glow(_ribs[i], 0.02 + 1.9 * smoothstep(0.0, 0.25, _awake - float(i) / _ribs.size() * 0.75))
+			AlienLook.glow(_ribs[i], 0.02 + 3.4 * smoothstep(0.0, 0.25, _awake - float(i) / _ribs.size() * 0.75))
 	sound.loop("MACHINE", pit, 0.15 + 0.85 * _awake if boat.depth() > 80.0 else 0.0, _awake)
 	_seeker(dt)
+	# and the whole horizon comes up with it
+	_clock += dt
+	var to := pit + Vector3.UP * 40.0 - boat.global_position
+	var d := Vector3(to.x, clampf(to.y, -20.0, 0.0), to.z).normalized()
+	var breath := 0.72 + 0.28 * sin(_clock * 0.9)
+	RenderingServer.global_shader_parameter_set(&"dawn", Vector4(d.x, d.y, d.z, smoothstep(0.1, 1.0, _awake) * breath * smoothstep(340.0, 170.0, to.length())))

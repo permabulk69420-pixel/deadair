@@ -77,6 +77,10 @@ other={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+dawn={
+"type": "vec4",
+"value": Vector4(0, 0, -1, 0)
+}
 other_col={
 "type": "vec3",
 "value": Vector3(1, 1, 1)

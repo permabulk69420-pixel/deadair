@@ -62,5 +62,6 @@ void fragment() {
 	vec3 sp = gloss(n, v, l0, rough) * amt.x * cabin_col + gloss(n, v, l1, rough) * amt.y * glow_col + gloss(n, v, l2, rough) * amt.z * day_col;
 	vec3 c = base * (1.0 - metal * 0.75) * light * orm.r + F * (sp * 9.0 + light * 0.35);
 	c += highlight * (0.03 + 0.55 * pow(1.0 - max(dot(gn, v), 0.0), 2.0)) * vec3(1.0, 0.72, 0.34);
+	c += stranger(lpos, n, v, rough, base, metal);
 	ALBEDO = finish(c, FRAGCOORD.xy);
 }

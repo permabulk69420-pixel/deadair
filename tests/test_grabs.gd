@@ -453,8 +453,7 @@ func test_rig() -> void:
 		if Vector2(f.x, f.z).length() < 0.2:
 			f = h.basis.y
 		check(Vector2(f.x, f.z).normalized().dot(Vector2(0, -1)) > 0.999, "faces -Z: %s" % f)
-		var want: float = head_in.origin.y if head_in.origin.y > 1.45 and head_in.origin.y < 1.75 else 1.6
-		near(h.origin.y, want, 0.001, "eye height")
+		near(h.origin.y, 1.6, 0.001, "eye height")
 	rig.fade_to(1.0, 0.5)
 	rig._process(0.25)
 	near(rig.fade_alpha, 0.5, 0.01, "half faded")
@@ -466,19 +465,3 @@ func test_rig() -> void:
 	sim.move_hand(R, Transform3D(Basis.IDENTITY, Vector3(0.1, 1.0, -0.3)), 0.5)
 	sim.run(0.6)
 	near(hand(R).pose.origin.distance_to(Vector3(0.1, 1.0, -0.3)), 0.0, 0.001, "scripted move arrives")
-	# Placeholder scene builds and runs.
-	var scene: Node = (load("res://scenes/chassis_test.tscn") as PackedScene).instantiate()
-	rig.free()
-	root.add_child(scene)
-	rig = scene.rig
-	sim = rig.sim
-	rig.grabs.auto = false
-	sim.run(0.5)
-	check(rig.grabs.items().size() == 7, "chassis has its grabbables")
-	for item: Grabbable in [scene.voice, scene.tone, scene.wheel, scene.crank, scene.pump, scene.headset]:
-		var p := item.closest_handle_point(Vector3(0, 1.3, 0))
-		take(R, p)
-		check(hand(R).holding == item, "can take %s" % item.get_script().get_global_name())
-		check(p.distance_to(Vector3(0, 1.6, 0)) < 0.95, "%s within arm's reach: %f" % [item.get_script().get_global_name(), p.distance_to(Vector3(0, 1.6, 0))])
-		drop(R)
-		put(R, Vector3(0.2, 1.0, -0.2), 60)

@@ -1,0 +1,739 @@
+{
+ "space": "SUB: origin on the cabin floor under the seat, eyes at (0,1.6,0), -Z forward, metres. Axes are each node's basis columns in SUB space at rest.",
+ "nodes": {
+  "mv_needle_depth": {
+   "position": [
+    -0.155,
+    0.9081,
+    -0.5011
+   ],
+   "x_axis": [
+    -0.7071,
+    0.4545,
+    -0.5417
+   ],
+   "y_axis": [
+    -0.7071,
+    -0.4545,
+    0.5417
+   ],
+   "z_axis": [
+    0.0,
+    0.766,
+    0.6428
+   ],
+   "parent": null
+  },
+  "mv_needle_air": {
+   "position": [
+    0.155,
+    0.9081,
+    -0.5011
+   ],
+   "x_axis": [
+    -0.7071,
+    0.4545,
+    -0.5417
+   ],
+   "y_axis": [
+    -0.7071,
+    -0.4545,
+    0.5417
+   ],
+   "z_axis": [
+    0.0,
+    0.766,
+    0.6428
+   ],
+   "parent": null
+  },
+  "mv_ping": {
+   "position": [
+    0.0,
+    0.9,
+    -0.46
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    0.766,
+    0.6428
+   ],
+   "z_axis": [
+    0.0,
+    -0.6428,
+    0.766
+   ],
+   "parent": null
+  },
+  "mv_drive": {
+   "position": [
+    -0.27,
+    1.1,
+    -0.42
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parent": null
+  },
+  "mv_claw_master": {
+   "position": [
+    0.27,
+    1.1,
+    -0.42
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parent": null
+  },
+  "mv_drive_stalk": {
+   "position": [
+    -0.31,
+    0.775,
+    -0.33
+   ],
+   "x_axis": [
+    0.9881,
+    -0.1538,
+    0.0
+   ],
+   "y_axis": [
+    0.1453,
+    0.9338,
+    -0.327
+   ],
+   "z_axis": [
+    0.0503,
+    0.3231,
+    0.945
+   ],
+   "parent": null
+  },
+  "mv_claw_link1": {
+   "position": [
+    0.445,
+    0.765,
+    -0.13
+   ],
+   "x_axis": [
+    0.8528,
+    -0.5222,
+    0.0
+   ],
+   "y_axis": [
+    0.2317,
+    0.3784,
+    -0.8962
+   ],
+   "z_axis": [
+    0.468,
+    0.7643,
+    0.4437
+   ],
+   "parent": null
+  },
+  "mv_claw_link2": {
+   "position": [
+    0.5099,
+    0.871,
+    -0.3809
+   ],
+   "x_axis": [
+    0.5015,
+    0.8652,
+    0.0
+   ],
+   "y_axis": [
+    -0.8567,
+    0.4966,
+    -0.1396
+   ],
+   "z_axis": [
+    -0.1207,
+    0.07,
+    0.9902
+   ],
+   "parent": null
+  },
+  "mv_light_pull": {
+   "position": [
+    0.16,
+    1.98,
+    -0.3
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parent": null
+  },
+  "arm_upper": {
+   "position": [
+    0.62,
+    0.55,
+    -1.15
+   ],
+   "x_axis": [
+    0.9991,
+    0.0,
+    -0.0425
+   ],
+   "y_axis": [
+    0.0144,
+    0.9405,
+    0.3396
+   ],
+   "z_axis": [
+    0.04,
+    -0.3399,
+    0.9396
+   ],
+   "parent": null
+  },
+  "arm_fore": {
+   "position": [
+    0.582,
+    0.8729,
+    -2.0426
+   ],
+   "x_axis": [
+    0.7459,
+    0.0,
+    -0.666
+   ],
+   "y_axis": [
+    -0.4397,
+    0.751,
+    -0.4925
+   ],
+   "z_axis": [
+    0.5002,
+    0.6603,
+    0.5602
+   ],
+   "parent": "arm_upper"
+  },
+  "arm_wrist": {
+   "position": [
+    0.1568,
+    0.3116,
+    -2.5188
+   ],
+   "x_axis": [
+    0.9602,
+    0.0,
+    -0.2791
+   ],
+   "y_axis": [
+    -0.1253,
+    0.8935,
+    -0.4311
+   ],
+   "z_axis": [
+    0.2494,
+    0.449,
+    0.858
+   ],
+   "parent": "arm_fore"
+  },
+  "claw_1": {
+   "position": [
+    0.1184,
+    0.2962,
+    -2.6511
+   ],
+   "x_axis": [
+    0.9602,
+    -0.0,
+    -0.2791
+   ],
+   "y_axis": [
+    -0.1253,
+    0.8935,
+    -0.4311
+   ],
+   "z_axis": [
+    0.2494,
+    0.449,
+    0.858
+   ],
+   "parent": "arm_wrist"
+  },
+  "claw_2": {
+   "position": [
+    0.0875,
+    0.2318,
+    -2.6084
+   ],
+   "x_axis": [
+    -0.5887,
+    0.7738,
+    -0.2338
+   ],
+   "y_axis": [
+    -0.7689,
+    -0.4468,
+    0.4573
+   ],
+   "z_axis": [
+    0.2494,
+    0.449,
+    0.858
+   ],
+   "parent": "arm_wrist"
+  },
+  "claw_3": {
+   "position": [
+    0.1673,
+    0.2318,
+    -2.6316
+   ],
+   "x_axis": [
+    -0.3716,
+    -0.7738,
+    0.5129
+   ],
+   "y_axis": [
+    0.8943,
+    -0.4468,
+    -0.0262
+   ],
+   "z_axis": [
+    0.2494,
+    0.449,
+    0.858
+   ],
+   "parent": "arm_wrist"
+  },
+  "pt_lamp_l": {
+   "position": [
+    -0.62,
+    2.15,
+    -0.75
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    0.9848,
+    -0.1736
+   ],
+   "z_axis": [
+    0.0,
+    0.1736,
+    0.9848
+   ],
+   "parent": null
+  },
+  "pt_lamp_r": {
+   "position": [
+    0.62,
+    2.15,
+    -0.75
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    0.9848,
+    -0.1736
+   ],
+   "z_axis": [
+    0.0,
+    0.1736,
+    0.9848
+   ],
+   "parent": null
+  },
+  "pt_basket": {
+   "position": [
+    0.0,
+    0.3,
+    -1.75
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parent": null
+  },
+  "pt_speaker": {
+   "position": [
+    0.56,
+    1.86,
+    0.22
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parent": null
+  },
+  "pt_cabin_lamp": {
+   "position": [
+    -0.5,
+    2.02,
+    0.2
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "parent": null
+  }
+ },
+ "controls": {
+  "mv_drive": {
+   "home": [
+    -0.27,
+    1.1,
+    -0.42
+   ],
+   "travel": 0.12,
+   "grip_radius": 0.017,
+   "grip_half_height": 0.06,
+   "note": "translate only"
+  },
+  "mv_drive_stalk": {
+   "pivot": [
+    -0.31,
+    0.775,
+    -0.33
+   ],
+   "rest_length": 0.2752,
+   "attach_offset_from_grip": [
+    0.0,
+    -0.068,
+    0.0
+   ],
+   "note": "each frame: +Y towards (drive position + offset); scale Y by distance / rest_length"
+  },
+  "mv_claw_master": {
+   "home": [
+    0.27,
+    1.1,
+    -0.42
+   ],
+   "box": 0.35,
+   "note": "translate and rotate freely"
+  },
+  "mv_claw_links": {
+   "shoulder": [
+    0.445,
+    0.765,
+    -0.13
+   ],
+   "link_length": 0.28,
+   "wrist_offset_from_grip": [
+    0,
+    -0.09,
+    0
+   ],
+   "elbow_pole": [
+    1.0,
+    -0.6,
+    0.2
+   ],
+   "note": "two-bone IK; mv_claw_link1 origin = shoulder, +Y to elbow; mv_claw_link2 origin = elbow, +Y to wrist"
+  },
+  "mv_light_pull": {
+   "home": [
+    0.16,
+    1.98,
+    -0.3
+   ],
+   "travel": 0.1,
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "grip": "horizontal bar along X, radius 0.017, length 0.10"
+  },
+  "mv_ping": {
+   "home": [
+    0.0,
+    0.9,
+    -0.46
+   ],
+   "travel": 0.025,
+   "axis": "local -Y",
+   "radius": 0.035
+  }
+ },
+ "gauges": {
+  "mv_needle_depth": {
+   "rotate": "about local Z",
+   "zero": "rest pose",
+   "degrees_per_unit": -0.675,
+   "max": 400,
+   "unit": "m",
+   "formula": "rz_deg = -270 * clamp(depth,0,400)/400"
+  },
+  "mv_needle_air": {
+   "rotate": "about local Z",
+   "zero": "rest pose",
+   "degrees_per_unit": -2.7,
+   "max": 100,
+   "unit": "%",
+   "formula": "rz_deg = -270 * clamp(air,0,100)/100"
+  }
+ },
+ "screen": {
+  "node": "scr_sonar",
+  "centre": [
+   0.0,
+   0.98,
+   -0.6
+  ],
+  "normal": [
+   0.0,
+   0.766,
+   0.6428
+  ],
+  "up": [
+   0.0,
+   0.6428,
+   -0.766
+  ],
+  "diameter": 0.202,
+  "uv": "0..1, u right, v down"
+ },
+ "arm": {
+  "shoulder": [
+   0.62,
+   0.55,
+   -1.15
+  ],
+  "upper": 0.95,
+  "fore": 0.85,
+  "limb_axis": "local -Z",
+  "hinge_axis": "local X",
+  "hierarchy": "arm_upper > arm_fore > arm_wrist > claw_1..3",
+  "wrist_grab_point": [
+   0,
+   0,
+   -0.27
+  ],
+  "claw_open": "rotate each claw about its local +X by 0 (closed) .. +0.7 rad (open)"
+ },
+ "basket": {
+  "centre": [
+   0,
+   0.3,
+   -1.75
+  ],
+  "size": [
+   0.7,
+   0.45
+  ],
+  "floor_y": 0.275,
+  "rim_y": 0.385
+ },
+ "lamps": {
+  "pt_lamp_l": [
+   -0.62,
+   2.15,
+   -0.75
+  ],
+  "pt_lamp_r": [
+   0.62,
+   2.15,
+   -0.75
+  ],
+  "forward": "local -Z (10 deg down)"
+ },
+ "bubble": {
+  "centre": [
+   0.0,
+   1.42,
+   -0.1
+  ],
+  "radius": 1.05,
+  "azimuth_deg": [
+   -105.0,
+   105.0
+  ],
+  "elevation_deg": [
+   -49.6,
+   60.0
+  ],
+  "glass_uv": "u = 0.5 + azimuth/360, v = 0.5 - elevation/180"
+ },
+ "collision": {
+  "centre": [
+   0.0,
+   0.95,
+   -0.45
+  ],
+  "radius": 1.96,
+  "note": "hull, skids, basket, lamps and thrusters; not the arm"
+ },
+ "lightmap": {
+  "file": "textures/sub_lightmap.png",
+  "scale": 1.0,
+  "uv": "UV2",
+  "channels": {
+   "R": "cabin lamp",
+   "G": "instrument glow",
+   "B": "daylight through the bubble"
+  },
+  "decode": "light_c = tex.c * tex.c * scale",
+  "normalise_gains": {},
+  "suggested_colours": {
+   "R": [
+    1.0,
+    0.68,
+    0.4
+   ],
+   "G": [
+    0.27,
+    0.6,
+    0.45
+   ],
+   "B": [
+    0.45,
+    0.82,
+    1.0
+   ]
+  },
+  "exterior": "static_ext_* share the atlas: R=G=0, B=sky visibility"
+ },
+ "vertex_colour": {
+  "R": "ambient occlusion",
+  "G": "edge wear",
+  "B": "random per part",
+  "A": "emissive mask"
+ },
+ "machine": {
+  "iris": {
+   "blades": "iris_blade_1..9",
+   "rotate": "about local +Y",
+   "closed_deg": 0,
+   "open_deg": -42,
+   "note": "at -42 the hole is about 17 m; blade tips reach 19.5 m radius"
+  },
+  "ring": {
+   "plane": "XY, axis Z",
+   "radius": 30.0,
+   "pieces": "ring_seg_00..23 (two shared meshes)"
+  },
+  "rib": {
+   "origin": "foot",
+   "height": 18,
+   "leans": "towards -Z"
+  },
+  "seeker": {
+   "forward": "-Z",
+   "segments": "seeker_head, seeker_seg_1..12 are all children of seeker (flat, not chained); each origin at its front joint",
+   "joint_z": [
+    0.0,
+    1.22,
+    2.405,
+    3.555,
+    4.67,
+    5.75,
+    6.795,
+    7.805,
+    8.78,
+    9.72,
+    10.625,
+    11.495
+   ]
+  }
+ },
+ "items": {
+  "recorder": "origin at body centre, 0.35 wide",
+  "piece": "origin at centre, 0.4 long",
+  "ship_hull": "origin on the waterline above the moon pool, bow -Z, keel at y -3.6",
+  "ship_cable": "child of ship_hull at y -0.42, hangs 14 m down; scale Y to length"
+ },
+ "triangles": {
+  "interior_static": 48624,
+  "interior_movable": 7236,
+  "glass": 2112,
+  "screen": 56,
+  "exterior_static": 11172,
+  "arm": 3084
+ }
+}

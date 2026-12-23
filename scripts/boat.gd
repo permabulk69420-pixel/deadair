@@ -203,6 +203,7 @@ func tick(dt: float) -> void:
 	_claw(dt)
 	_light(dt)
 	_gauges(dt)
+	_linkage()
 	_hint(dt)
 	_feel()
 
@@ -306,10 +307,10 @@ func _claw(dt: float) -> void:
 			if c:
 				if not c.has_meta(&"rest"):
 					c.set_meta(&"rest", c.basis)
-				c.basis = (c.get_meta(&"rest") as Basis) * Basis(Vector3.RIGHT, lerpf(0.55, -0.35, arm.closed))
+				c.basis = (c.get_meta(&"rest") as Basis) * Basis(Vector3.RIGHT, lerpf(0.7, 0.12 if arm.held else 0.0, arm.closed))
 	if arm.held and is_instance_valid(arm.held):
 		var t := global_transform
-		arm.held.global_position = arm.held.global_position.lerp(t * (arm.tip + (arm.tip - arm.elbow).normalized() * 0.16), 1.0 - exp(-dt * 16.0))
+		arm.held.global_position = arm.held.global_position.lerp(t * (arm.tip + (arm.tip - arm.elbow).normalized() * 0.25), 1.0 - exp(-dt * 16.0))
 	for i in basket.size():
 		if is_instance_valid(basket[i]):
 			var slot := Vector3((i % 3 - 1) * 0.21, 0.40 + 0.10 * float(int(i / 6.0)), -1.84 + 0.20 * float(int(i / 3.0) % 2))
@@ -387,8 +388,37 @@ func _turn(n: String, deg: float) -> void:
 
 func _gauges(dt: float) -> void:
 	_needle_d = lerpf(_needle_d, depth(), 1.0 - exp(-dt * 4.0))
-	_turn("mv_needle_depth", lerpf(-130.0, 130.0, clampf(_needle_d / 300.0, 0.0, 1.0)))
-	_turn("mv_needle_air", lerpf(-130.0, 130.0, clampf(air / 100.0, 0.0, 1.0)))
+	_turn("mv_needle_depth", 270.0 * clampf(_needle_d / 400.0, 0.0, 1.0))
+	_turn("mv_needle_air", 270.0 * clampf(air / 100.0, 0.0, 1.0))
+
+
+## The metalwork that joins the handles to the sub.
+const STALK := Vector3(-0.31, 0.775, -0.33)
+const LINK_ROOT := Vector3(0.445, 0.765, -0.13)
+const LINK := 0.28
+
+
+func _strut(n: String, a: Vector3, b: Vector3, stretch := 0.0) -> void:
+	var m := part(n)
+	if m == null:
+		return
+	var y := (b - a).normalized()
+	var x := y.cross(Vector3.BACK).normalized()
+	var s := (b - a).length() / stretch if stretch > 0.0 else 1.0
+	m.transform = Transform3D(Basis(x, y * s, x.cross(y)), a)
+
+
+func _linkage() -> void:
+	_strut("mv_drive_stalk", STALK, DRIVE_AT + drive.offset + Vector3(0, -0.068, 0), 0.2752)
+	var w := CLAW_AT + claw.offset + Vector3(0, -0.09, 0)
+	var d := w - LINK_ROOT
+	var l := clampf(d.length(), 0.02, LINK * 1.99)
+	var ax := d.normalized()
+	var out := Vector3(1.0, -0.6, 0.2)
+	out = (out - ax * out.dot(ax)).normalized()
+	var e := LINK_ROOT + ax * l * 0.5 + out * sqrt(maxf(LINK * LINK - l * l * 0.25, 0.0))
+	_strut("mv_claw_link1", LINK_ROOT, e)
+	_strut("mv_claw_link2", e, w)
 
 
 ## Make something glow until you've taken hold of it.

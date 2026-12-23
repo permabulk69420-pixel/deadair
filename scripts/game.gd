@@ -253,8 +253,12 @@ func _script() -> void:
 			boat.hold = true
 			boat.set_lights(false)
 			_dark = 1.0
+			# no power, no trim: she floats up out of the hold on her own
+			boat.drift = _v("lookout", Vector3(22, -106.5, -282))
+			var to := beasts.pit - boat.drift
+			boat.drift_yaw = atan2(-to.x, -to.z)
 			radio.say("dead1"),
-			"until": func() -> bool: return beat_t > 8.0},
+			"until": func() -> bool: return beat_t > 9.0},
 		{"id": "wakes", "enter": func() -> void:
 			beasts.wake()
 			sound.event("MACHINE_CALL", beasts.pit, 1.0),
@@ -270,6 +274,7 @@ func _script() -> void:
 		{"id": "go", "enter": func() -> void:
 			_dark = 0.0
 			boat.hold = false
+			boat.drift = Vector3.INF
 			if not facts.has("stow_piece"):
 				boat.arm.held = null
 				boat._on_dropped(thing("piece"), true)

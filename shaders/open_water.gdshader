@@ -17,7 +17,7 @@ void fragment() {
 		float a = noise3(vec3(q * 5.0 + sub_pos.xz * 0.02, TIME * 0.10));
 		float b = noise3(vec3(q * 11.0 + sub_pos.xz * 0.03, TIME * 0.16 + 5.0));
 		float ray = smoothstep(0.45, 0.95, a * 0.65 + b * 0.45);
-		c += vec3(0.22, 0.62, 0.58) * ray * sh * smoothstep(-0.25, 0.75, d.y);
+		c += vec3(0.22, 0.62, 0.58) * ray * sh * smoothstep(0.05, 0.75, d.y);
 	}
 	ALBEDO = finish(c, FRAGCOORD.xy);
 }

@@ -21,6 +21,8 @@ var power := 1.0
 var top := -2.2                               ## can't come out of the water
 var lean := Vector2.ZERO
 var hold := false                             ## director: stay put
+var drift := Vector3.INF                      ## director: while held, float over here
+var drift_yaw := 0.0
 var _t := 0.0
 
 
@@ -51,6 +53,10 @@ func step(dt: float) -> void:
 	var face := Basis(Vector3.UP, yaw)
 	var ahead := -w.z * (AHEAD if w.z < 0.0 else ASTERN)
 	var want := face * Vector3(0, 0, -ahead) + Vector3.UP * w.y * RISE
+	if hold and drift.is_finite():
+		want = (drift - global_position) * 0.4
+		want = want.limit_length(0.95)
+		spin += (clampf(angle_difference(yaw, drift_yaw) * 0.6, -0.2, 0.2) - spin) * (1.0 - exp(-dt * 2.0))
 	var k := 1.15 if want.length_squared() > velocity.length_squared() else 0.85
 	velocity += (want - velocity) * (1.0 - exp(-dt * k))
 	# it won't slide sideways like a puck: water grips the hull

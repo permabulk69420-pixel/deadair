@@ -8,6 +8,7 @@ global uniform float murk;          // 1 normal, higher = thicker water
 global uniform vec4 pulse;          // xyz centre, w radius of the sonar ring (0 = none)
 global uniform vec4 other;          // xyz, w strength: one roaming light that isn't yours
 global uniform vec3 other_col;
+global uniform vec4 dawn;           // xyz direction, w strength: light coming from somewhere it shouldn't
 
 const vec3 SUN = vec3(0.24, 0.93, 0.27);
 const vec3 SUN_K = vec3(0.034, 0.0220, 0.0195);
@@ -53,6 +54,11 @@ vec3 water_col(float y, vec3 dir) {
 	// brighter toward the sun
 	float s = max(dot(dir, SUN), 0.0);
 	c += vec3(0.50, 0.95, 0.85) * pow(s, 6.0) * exp(min(y, 0.0) * 0.045);
+	if (dawn.w > 0.001) {
+		float k = max(dot(dir, dawn.xyz), 0.0);
+		float low = exp(-max(dir.y + 0.06, 0.0) * 3.2);
+		c += vec3(0.07, 0.30, 0.38) * dawn.w * (pow(k, 5.0) * 0.55 + pow(k, 28.0) * 1.1) * low;
+	}
 	return c + vec3(0.0006, 0.0016, 0.0026);
 }
 

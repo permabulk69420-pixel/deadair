@@ -112,3 +112,60 @@ func m_seek() -> void:
 	await shoot("seek_a", 0, 4)
 	tick(2.0)
 	await shoot("seek_b", 0, 4)
+
+
+func m_cock() -> void:
+	at(Vector3(0, -22, -60), 0)
+	jump("drive")
+	tick(1.0)
+	await shoot("cock_down", 0, -42)
+	await shoot("cock_left", -35, -30)
+	await shoot("cock_right", 35, -30)
+	await shoot("cock_back", 180, -10)
+
+
+func m_pit() -> void:
+	b.lights = false
+	at(Vector3(-20, -120, -400), 0)
+	jump("wakes")
+	g.beasts._waking = true
+	g._dark = 1.0
+	b.hold = true
+	tick(13.0)
+	await shoot("pit", -18, -35)
+	at(Vector3(-35, -135, -425), 0)
+	tick(0.3)
+	await shoot("pit_in", 0, -55)
+
+
+func m_bones2() -> void:
+	b.lights = true
+	at(Vector3(-62, -113, -258), -140)
+	jump("beacon")
+	tick(1.0)
+	await shoot("bones2", 0, -10)
+
+
+func m_near() -> void:
+	b.lights = false
+	at(Vector3(22, -116.5, -285), 0)
+	jump("dead")
+	tick(9.0)
+	await shoot("dead_9s", 0, 4)
+	print("at ", b.global_position, b.yaw)
+	tick(13.5)
+	print("at ", b.global_position, b.yaw, g.id() if g.has_method("id") else "")
+	await shoot("wakes_13s", 0, 4)
+	jump("seek")
+	var n := 0
+	for i in 300:
+		tick(0.2)
+		var h: Vector3 = b.global_transform.affine_inverse() * g.beasts._segs[0].global_position
+		if h.length() < [14.0, 7.6, 7.6, 7.6, 7.6, 0.0][n]:
+			print(h, " t ", g.beat_t)
+			await shoot("near_%d" % n, clampf(rad_to_deg(atan2(h.x, -h.z)), -60, 60) * 0.8, 4)
+			n += 1
+			tick(1.2)
+			if n == 5:
+				break
+	print("passed at ", g.beat_t)
