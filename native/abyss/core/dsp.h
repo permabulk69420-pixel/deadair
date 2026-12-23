@@ -68,7 +68,10 @@ struct SineTable {
 };
 inline float sinc1(float cycles) {
     const SineTable &s = SineTable::get();
-    float f = cycles - std::floor(cycles);
+    // floor by hand: std::floor is slow on baseline x86
+    float w = (float)(int)cycles;
+    float f = cycles - w;
+    if (f < 0.f) f += 1.f;
     f *= SineTable::N;
     int i = (int)f;
     if (i >= SineTable::N) i = SineTable::N - 1;

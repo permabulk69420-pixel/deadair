@@ -54,6 +54,15 @@ func _v3(a: Variant) -> Vector3:
 
 
 func _solids(c: Dictionary) -> void:
+	for e: Dictionary in c.get("colliders", []):
+		match String(e.type):
+			"sphere":
+				add_ball(_v3(e.c), float(e.r))
+			"capsule":
+				add_rod(_v3(e.a), _v3(e.b), float(e.r))
+			"box":
+				var q: Array = e.get("q", [0, 0, 0, 1])
+				add_box(Transform3D(Basis(Quaternion(q[0], q[1], q[2], q[3]).normalized()), _v3(e.c)), _v3(e.half))
 	for e in c.get("spheres", []):
 		add_ball(_v3(e.c), float(e.r))
 	for e in c.get("capsules", []):

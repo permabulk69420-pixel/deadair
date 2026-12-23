@@ -23,14 +23,12 @@ void fragment() {
 	vec3 v = normalize(cam - wpos);
 	vec3 n = normalize(wn);
 	float mott = noise3(lp * 1.3) * 0.6 + noise3(lp * 4.1) * 0.4;
-	float pale = smoothstep(-0.15, -0.55, n.y + (mott - 0.5) * 0.9);
+	float pale = smoothstep(0.35, 0.65, COLOR.b + (mott - 0.5) * 0.5);
 	vec3 base = mix(back * (0.7 + 0.8 * mott), belly, pale);
-	float groove = smoothstep(0.6, 1.0, sin(lp.x * 17.0)) * step(lp.z, -0.5) * pale;
-	base *= 1.0 - 0.45 * groove;
 	base = mix(base, vec3(0.55, 0.56, 0.50), smoothstep(0.72, 0.80, noise3(lp * 7.0)) * smoothstep(-2.0, -5.0, lp.z) * 0.7);
 	vec2 c = wpos.xz * 0.085;
 	float ca = n.y > 0.0 ? min(texture(caustics, c + TIME * 0.015).r, texture(caustics, c * 1.31 - TIME * 0.014 + 0.4).r) : 0.0;
-	Lit l = light_at(wpos, n, v, 1.0, 0.45, ca);
+	Lit l = light_at(wpos, n, v, COLOR.r, 0.45, ca);
 	vec3 col = base * l.diffuse + l.spec * 0.25;
 	ALBEDO = finish(through_water(col, cam, wpos), FRAGCOORD.xy);
 }

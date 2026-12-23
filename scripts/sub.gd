@@ -6,10 +6,10 @@ signal bumped(speed: float, normal: Vector3, what: int)
 
 const RADIUS := 1.45
 const CENTRE := Vector3(0, 1.25, -0.2)       ## of the collision ball, in the sub
-const AHEAD := 6.5
-const ASTERN := 3.0
-const RISE := 3.2
-const TURN := 0.72                            ## radians a second, about 40 degrees
+const AHEAD := 4.3
+const ASTERN := 2.4
+const RISE := 2.6
+const TURN := 0.62                            ## radians a second, about 35 degrees
 
 var bed: Seabed
 var velocity := Vector3.ZERO                  ## world

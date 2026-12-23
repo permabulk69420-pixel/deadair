@@ -15,6 +15,8 @@ void fragment() {
 	a *= 0.75 + 0.5 * noise3(wpos * 0.9 + vec3(0.0, TIME * 0.12, 0.0));
 	// in bright water you don't see them
 	float dark = 1.0 - exp(min(wpos.y, 0.0) * 0.016);
-	ALBEDO = vec3(0.30, 0.46, 0.46) * a * lamp_pow * (0.08 + 0.45 * dark);
+	// looking straight down the beam there is no edge to see
+	a *= smoothstep(0.02, 0.30, 1.0 - abs(dot(v, normalize(mat3(VIEW_MATRIX) * lamp_dir))));
+	ALBEDO = vec3(0.30, 0.46, 0.46) * a * lamp_pow * (0.04 + 0.30 * dark);
 	ALPHA = 1.0;
 }

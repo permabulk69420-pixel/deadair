@@ -119,7 +119,7 @@ struct Sea {
     }
 
     // adds the ambience into l/r (direct) and sl/sr (reverb send)
-    void ambience(float target_depth, float *l, float *r, float *sl, float *sr, int n) {
+    void ambience(float target_depth, float amount, float *l, float *r, float *sl, float *sr, int n) {
         float inv = 1.f / fs, dt = n * inv;
         depth += (clampf(target_depth, 0.f, 6000.f) - depth) * (1.f - std::exp(-dt / 1.5f));
         const float d = depth;
@@ -127,14 +127,14 @@ struct Sea {
         const float reef = shallowness(d, 18.f, 95.f);
         const float surf = shallowness(d, 4.f, 45.f);
         const float deep = smooth01((d - 70.f) / 130.f);
-        const float A = db(mix::AMBIENCE_DB);
+        const float A = db(mix::AMBIENCE_DB) * amount;
 
         // targets
-        float t_bed = lerpf(0.090f, 0.018f, smooth01((d - 8.f) / 150.f)) * A;
-        float t_surf = 0.085f * surf * A;
-        float t_shr = reef * reef * A;
+        float t_bed = lerpf(0.072f, 0.034f, smooth01((d - 8.f) / 150.f)) * A;
+        float t_surf = 0.068f * surf * A;
+        float t_shr = 0.8f * reef * reef * A;
         float t_low = (0.018f + 0.030f * deep) * A;
-        float t_air = 0.022f * deep * A;
+        float t_air = 0.13f * deep * A;
         float d_bed = (t_bed - g_bed) / n, d_surf = (t_surf - g_surf) / n, d_shr = (t_shr - g_shr) / n,
               d_low = (t_low - g_low) / n, d_air = (t_air - g_air) / n;
 
@@ -160,8 +160,7 @@ struct Sea {
             for (int c = 0; c < 2; c++) {
                 float x = rng.bi() + 1e-18f;
                 float y = bed[c].lp(x) * g_bed * (1.f + 0.4f * sw[c]);
-                y += bed_hi[c].bp(x) * g_bed * 0.22f * (1.f - 0.6f * deep);
-                y += bed_hi[c].bp(x) * g_surf * wash * (c ? 0.9f : 1.f);
+                y += bed_hi[c].bp(x) * (g_bed * 0.3f * (1.f - 0.6f * deep) + g_surf * wash * (c ? 0.9f : 1.f));
                 y += low[c].lp(rng.bi()) * g_low * (1.f + 0.5f * sw2[c]);
                 y += hollow[c].bp(x) * g_air;
                 if (g_shr > 1e-4f) {

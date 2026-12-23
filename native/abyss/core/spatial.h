@@ -14,11 +14,11 @@ struct Listener {
 };
 
 struct Spatializer {
-    static constexpr int NR = 6;
+    static constexpr int NR = 4;
     struct Set {
         float dl = 1, dr = 1, b0l = 1, b1l = 0, a1l = 0, b0r = 1, b1r = 0, a1r = 0;
         float g = 0, rear = 1, pd = 4, pg = 0;
-        float rd[NR] = {1, 1, 1, 1, 1, 1}, rl[NR] = {0}, rr[NR] = {0};
+        float rd[NR] = {1, 1, 1, 1}, rl[NR] = {0}, rr[NR] = {0};
     };
     Delay<4096> d;
     Set cur, tgt;
@@ -64,16 +64,13 @@ struct Spatializer {
             float rs = length(h);
             V3 u = rs > 0.02f ? h * (1.f / rs) : V3{0.f, 0.f, -1.f};
             if (rs > HULL_R) { rs = HULL_R; }
-            V3 v{-u.z, 0.f, u.x};
             V3 base = u * rs; base.y = src.y;
             V3 img[NR];
             img[0] = {src.x, -src.y, src.z};
             img[1] = {src.x, 2.f * HULL_H - src.y, src.z};
             img[2] = base + u * (2.f * (HULL_R - rs) + 0.02f);
             img[3] = base - u * (2.f * (HULL_R + rs));
-            img[4] = v * (2.f * HULL_R) + base * -0.2f; img[4].y = src.y;
-            img[5] = v * (-2.f * HULL_R) + base * -0.2f; img[5].y = src.y;
-            const float coef[NR] = {0.55f, 0.6f, 0.8f, 0.9f, 0.7f, 0.7f};
+            const float coef[NR] = {0.6f, 0.65f, 0.85f, 1.0f};
             float direct = dist / SOUND_C * fs;
             float rg = db(mix::ROOM_REFLECT_DB) * gain_mul;
             for (int i = 0; i < NR; i++) {
@@ -89,6 +86,35 @@ struct Spatializer {
             }
         }
         if (fresh) { cur = tgt; fresh = false; }
+    }
+
+    // the per-sample work; without a room only the first block of settings moves
+    template <bool ROOM>
+    void run(const float *in, float *outl, float *outr, int n, Set &s, float *cp, const float *dp) {
+        constexpr int M = ROOM ? sizeof(Set) / sizeof(float) : 12;
+        float XL = xl, XR = xr, ZL = zl, ZR = zr, LL = lpl, LR = lpr, RL = rlp, RR = rrp;
+        for (int i = 0; i < n; i++) {
+            d.write(in[i]);
+            float a = d.read(s.dl), b = d.read(s.dr);
+            float yl = s.b0l * a + s.b1l * XL - s.a1l * ZL; XL = a; ZL = yl;
+            float yr = s.b0r * b + s.b1r * XR - s.a1r * ZR; XR = b; ZR = yr;
+            pl.write(yl); pr.write(yr);
+            yl += s.pg * pl.read(s.pd); yr += s.pg * pr.read(s.pd);
+            LL += s.rear * (yl - LL); LR += s.rear * (yr - LR);
+            float ol = LL * s.g * 1.15f, orr = LR * s.g * 1.15f;
+            if (ROOM) {
+                float sl = 0, sr = 0;
+                for (int r = 0; r < NR; r++) {
+                    float t = d.read(s.rd[r]);
+                    sl += t * s.rl[r]; sr += t * s.rr[r];
+                }
+                RL += 0.55f * (sl - RL); RR += 0.55f * (sr - RR);
+                ol += RL; orr += RR;
+            }
+            outl[i] += ol; outr[i] += orr;
+            for (int j = 0; j < M; j++) cp[j] += dp[j];
+        }
+        xl = XL; xr = XR; zl = ZL; zr = ZR; lpl = LL; lpr = LR; rlp = RL; rrp = RR;
     }
 
     // in: mono block; adds to outl/outr
@@ -107,27 +133,8 @@ struct Spatializer {
         const float *tp = reinterpret_cast<const float *>(&tgt);
         constexpr int M = sizeof(Set) / sizeof(float);
         for (int j = 0; j < M; j++) dp[j] = (tp[j] - cp[j]) * k;
-        for (int i = 0; i < n; i++) {
-            d.write(in[i]);
-            float a = d.read(s.dl), b = d.read(s.dr);
-            float yl = s.b0l * a + s.b1l * xl - s.a1l * zl; xl = a; zl = yl;
-            float yr = s.b0r * b + s.b1r * xr - s.a1r * zr; xr = b; zr = yr;
-            pl.write(yl); pr.write(yr);
-            yl += s.pg * pl.read(s.pd); yr += s.pg * pr.read(s.pd);
-            lpl += s.rear * (yl - lpl); lpr += s.rear * (yr - lpr);
-            float ol = lpl * s.g * 1.15f, orr = lpr * s.g * 1.15f;
-            if (room) {
-                float sl = 0, sr = 0;
-                for (int r = 0; r < NR; r++) {
-                    float t = d.read(s.rd[r]);
-                    sl += t * s.rl[r]; sr += t * s.rr[r];
-                }
-                rlp += 0.55f * (sl - rlp); rrp += 0.55f * (sr - rrp);
-                ol += rlp; orr += rrp;
-            }
-            outl[i] += ol; outr[i] += orr;
-            for (int j = 0; j < M; j++) cp[j] += dp[j];
-        }
+        if (room) run<true>(in, outl, outr, n, s, cp, dp);
+        else run<false>(in, outl, outr, n, s, cp, dp);
         cur = tgt;
         if (!finitef(zl) || !finitef(zr) || !finitef(lpl) || !finitef(lpr) || !finitef(rlp) || !finitef(rrp)) reset();
     }

@@ -15,7 +15,7 @@ struct Bubble {
     inline float tick(float inv) {
         if (idle()) return 0.f;
         float env = std::exp(-t / dec) * smooth01(t / 0.003f) * smooth01((dec * 6.f - t) / dec);
-        ph += f * (1.f + rise * t) * inv; ph -= std::floor(ph);
+        ph += f * (1.f + rise * t) * inv; ph -= (float)(int)ph;
         t += inv;
         return sinc1(ph) * env * amp;
     }
@@ -39,6 +39,7 @@ struct Loops {
     // machine
     float mach_ph = 0.f, mach_hit = 10.f;
     Mode mach[10];
+    Svf mach_bp, mach_bp2, mach_hp;
     // seeker
     CreatureVoice throat;
     float seek_t = 0.f, seek_dur = 0.f, seek_gap = 0.5f, seek_p0 = .3f, seek_p1 = .3f, click_next = 0.f, click_imp = 0.f;
@@ -54,7 +55,7 @@ struct Loops {
         for (int i = 0; i < 10; i++) { mach[i].set(mh[i], 1.6f / (1.f + 0.22f * i), fs); mach[i].re = mach[i].im = 0.f; }
     }
 
-    static inline void adv(float &p, float hz, float inv) { p += hz * inv; p -= std::floor(p); }
+    static inline void adv(float &p, float hz, float inv) { p += hz * inv; p -= (float)(int)p; }   // hz >= 0
 
     // returns false if silent. level is the control level (before the mix table)
     bool gen(int kind, const LoopCtl &c, float *outl, float *outr, int n) {
@@ -64,6 +65,8 @@ struct Loops {
         float want = clampf(guard(c.param), -1.f, 40.f), want2 = clampf(guard(c.param2), 0.f, 1.f);
         if (tgt < 1e-5f && g < 1e-4f) { g = 0.f; p = want; p2 = want2; return false; }
         float inv = 1.f / fs, dt = n * inv;
+        // motors at rest and a still sub make no sound and cost nothing
+        if ((kind == LOOP_THRUSTER || kind == LOOP_ARM_SERVO || kind == LOOP_WATER_RUSH) && std::fabs(p) < 0.01f && std::fabs(want) < 0.01f) { p = 0.f; return false; }
         const float a0 = p, b0 = p2;
         float tau = kind == LOOP_THRUSTER ? 0.18f : (kind == LOOP_WATER_RUSH ? 0.35f : (kind == LOOP_MACHINE ? 1.2f : 0.08f));
         p += (want - p) * (1.f - std::exp(-dt / tau));
@@ -86,7 +89,10 @@ struct Loops {
                         float &q = ph[s], &blade = ph[2 + s];
                         adv(q, base * (s ? 1.009f : 0.994f) * (1.f + 0.006f * (s ? wob : wob2) * (1.f + 4.f * b)), inv);
                         adv(blade, (5.f + 17.f * m) * (s ? 1.04f : 1.f), inv);
-                        float whine = sinc1(2.f * q) * 0.25f + sinc1(3.f * q) * 0.34f + sinc1(4.f * q + .2f) * 0.22f + sinc1(6.f * q) * 0.14f + sinc1(9.f * q) * 0.06f + sinc1(q) * 0.2f;
+                        // harmonics by recurrence: two lookups instead of six
+                        float h1 = sinc1(q), c2 = 2.f * sinc1(q + .25f);
+                        float h2 = c2 * h1, h3 = c2 * h2 - h1, h4 = c2 * h3 - h2, h5 = c2 * h4 - h3, h6 = c2 * h5 - h4;
+                        float whine = h1 * 0.2f + h2 * 0.25f + h3 * 0.34f + h4 * 0.22f + h6 * 0.14f + h5 * 0.05f;
                         float beat = 1.f + (0.22f + 0.2f * astern) * sinc1(blade);
                         float wash = f[s].bp(rng.bi()) * (0.45f + 0.55f * std::max(0.f, sinc1(blade + 0.2f)));
                         float labour = 0.f;
@@ -122,7 +128,9 @@ struct Loops {
                 for (int i = 0; i < n; i++) {
                     float pw = clampf(a, 0.f, 1.f);
                     adv(ph[4], 100.f * (0.75f + 0.25f * pw), inv);
-                    float h = sinc1(ph[4]) * 0.30f + sinc1(2 * ph[4]) * 0.20f + sinc1(3 * ph[4] + .1f) * 0.22f + sinc1(4 * ph[4]) * 0.14f + sinc1(5 * ph[4]) * 0.09f + sinc1(8 * ph[4]) * 0.035f;
+                    float h1 = sinc1(ph[4]), c2 = 2.f * sinc1(ph[4] + .25f);
+                    float h2 = c2 * h1, h3 = c2 * h2 - h1, h4 = c2 * h3 - h2, h5 = c2 * h4 - h3, h6 = c2 * h5 - h4;
+                    float h = h1 * 0.30f + h2 * 0.20f + h3 * 0.22f + h4 * 0.14f + h5 * 0.09f + h6 * 0.035f;
                     float x = rng.bi();
                     outl[i] = (h * 0.030f + f[7].bp(x) * 0.030f + f[8].bp(x) * 0.008f) * smooth01(pw * 4.f) * (0.5f + 0.5f * pw);
                     a += dp;
@@ -149,12 +157,15 @@ struct Loops {
             case LOOP_SONAR_IDLE: {
                 for (int i = 0; i < n; i++) {
                     son_t += inv; if (son_t >= 2.4f) son_t -= 2.4f;
-                    float e = std::exp(-son_t / 0.09f) * smooth01(son_t / 0.004f);
-                    float tk = std::exp(-son_t / 0.004f) * smooth01(son_t / 0.0005f);
-                    adv(ph[5], 1568.f, inv); adv(ph[6], 2352.f, inv);
-                    float sweep = 0.5f - 0.5f * sinc1(son_t / 2.4f + 0.25f);
+                    float y = 0.f;
+                    if (son_t < 0.6f) {   // the tick
+                        float e = std::exp(-son_t / 0.09f) * smooth01(son_t / 0.004f);
+                        float tk = std::exp(-son_t / 0.004f) * smooth01(son_t / 0.0005f);
+                        adv(ph[5], 1568.f, inv); adv(ph[6], 2352.f, inv);
+                        y = (sinc1(ph[5]) * 0.8f + sinc1(ph[6]) * 0.25f) * e * 0.05f + rng.bi() * tk * 0.03f;
+                    }
                     adv(ph[7], 392.f, inv);
-                    outl[i] = (sinc1(ph[5]) * 0.8f + sinc1(ph[6]) * 0.25f) * e * 0.05f + rng.bi() * tk * 0.03f + sinc1(ph[7]) * sweep * 0.0035f;
+                    outl[i] = y + sinc1(ph[7]) * (0.5f - 0.5f * sinc1(son_t / 2.4f + 0.25f)) * 0.0035f;
                 }
             } break;
             case LOOP_ARM_SERVO: {
@@ -188,6 +199,7 @@ struct Loops {
             case LOOP_MACHINE: {
                 float wake = clampf(p, 0.f, 1.f), u = w[14].tick(rng, dt);
                 float rate = 0.26f + 0.75f * wake;
+                mach_bp.set(360.f + 90.f * u, 1.6f, fs); mach_bp2.set(760.f + 260.f * wake, 2.5f, fs); mach_hp.set(95.f, 0.7f, fs);
                 for (int i = 0; i < n; i++) {
                     mach_ph += rate * inv; mach_hit += inv;
                     if (mach_ph >= 1.f) {
@@ -198,14 +210,16 @@ struct Loops {
                     float stroke = std::exp(-mach_hit / 0.28f) * smooth01(mach_hit / 0.025f);
                     float deep = sinc1(ph[11]) + 0.5f * sinc1(2 * ph[11]);
                     // saturation gives the harmonics a small speaker can reproduce
-                    float x = deep * (0.35f + 1.3f * stroke) * 2.2f;
+                    float x = deep * (0.35f + 1.3f * stroke) * 4.5f;
                     float sat = x / std::sqrt(1.f + x * x);
+                    // mostly the upper harmonics: the true low end only muddies and eats headroom
+                    float grind = mach_bp.bp(sat) + 0.6f * mach_bp2.bp(sat);
                     float ring = 0.f;
                     for (int k = 0; k < 10; k++) ring += mach[k].tick();
                     adv(ph[12], 6.f * 55.f, inv); adv(ph[13], 9.f * 55.f * 1.002f, inv); adv(ph[14], 16.f * 55.f * 0.998f, inv);
                     float choir = (sinc1(ph[12]) + 0.7f * sinc1(ph[13]) + 0.35f * sinc1(ph[14])) * wake * wake * (0.55f + 0.45f * (1.f - stroke));
                     float breathe = 0.5f + 0.5f * sinc1(mach_ph + 0.75f);
-                    outl[i] = sat * 0.16f + ring * (0.6f + 0.4f * wake) + choir * 0.030f * breathe;
+                    outl[i] = mach_hp.hp(sat * 0.035f + grind * 0.19f) + ring * (0.9f + 0.6f * wake) + choir * 0.040f * breathe;
                 }
             } break;
             case LOOP_SEEKER: {

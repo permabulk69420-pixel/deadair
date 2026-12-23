@@ -21,8 +21,8 @@ void fragment() {
 	float c = max(dot(d, -n), 0.0);
 	float open = smoothstep(0.650, 0.690, c);
 	vec3 r = refract(d, n, 1.333);
-	vec3 sky = mix(vec3(0.75, 0.92, 1.05), vec3(0.32, 0.60, 0.95), clamp(r.y, 0.0, 1.0)) * 1.25;
-	sky += vec3(9.0, 8.2, 6.4) * pow(max(dot(normalize(r + vec3(0.0, 1e-4, 0.0)), normalize(vec3(0.33, 0.88, 0.36))), 0.0), 240.0);
+	vec3 sky = mix(vec3(0.75, 0.92, 1.05), vec3(0.32, 0.60, 0.95), clamp(r.y, 0.0, 1.0)) * 3.2;
+	sky += vec3(26.0, 23.0, 18.0) * pow(max(dot(normalize(r + vec3(0.0, 1e-4, 0.0)), normalize(vec3(0.33, 0.88, 0.36))), 0.0), 240.0);
 	vec3 mirror = water_col(-6.0, reflect(d, n)) * 1.15 + vec3(0.05, 0.12, 0.12) * pow(1.0 - abs(c - 0.66), 14.0);
 	vec3 col = mix(mirror, sky, open);
 	ALBEDO = finish(through_water(col, cam, wpos), FRAGCOORD.xy);

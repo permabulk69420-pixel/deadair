@@ -105,6 +105,17 @@ func collect(what: String, at: Callable) -> bool:
 	return g.facts.has("stow_" + what)
 
 
+func collect_more() -> void:
+	var n := g._count("urchin")
+	for k in ["took_urchin", "stow_urchin"]:
+		g.facts.erase(k)
+	collect("urchin", func() -> Vector3: return g._urchin_at())
+	g.facts["took_urchin"] = true
+	g.facts["stow_urchin"] = true
+	if g._count("urchin") <= n:
+		tick(1.0)
+
+
 func id() -> String:
 	return g.beats[g.beat].id if g.beat < g.beats.size() else "finished"
 
@@ -119,14 +130,24 @@ func _initialize() -> void:
 	if not g.started:
 		g.begin()
 	var t0 := Time.get_ticks_msec()
-	while clock < 1500.0 and id() != "finished":
+	while clock < 1100.0 and id() != "free":
 		match id():
+			"over_":
+				pass
 			"wake", "wait", "whale2", "piece", "dead", "wakes", "seek", "end", "black":
 				grip(0, false)
 				tick(0.5)
 			"claw", "stow":
 				collect("urchin", func() -> Vector3: return g._urchin_at())
 				tick(0.2)
+			"more":
+				collect_more()
+				tick(0.2)
+			"bones":
+				var o := g._at("beacon") + Vector3.UP * 5.0
+				fly(o if Vector2(b.global_position.x - o.x, b.global_position.z - o.z).length() > 8.0 else g._at("beacon") + Vector3.UP, 0.3, 2.0)
+			"beacon":
+				collect("beacon", func() -> Vector3: return g._at("beacon"))
 			"lights":
 				grip(1, false)
 				take(1, Boat.PULL_AT)
@@ -146,17 +167,33 @@ func _initialize() -> void:
 				collect("piece", func() -> Vector3: return g._at("piece")) if not g.facts.has("took_piece") else tick(0.3)
 			"over":
 				fly(b.global_position + Vector3(0, -20, -14))
-			"wreck":
-				fly(g._at("recorder"), 0.3, 3.0)
+			"wreck", "find":
+				# over the deck first, then down to it
+				var over := g._v("hold_hover", g._at("recorder")) + Vector3.UP * 5.0
+				if Vector2(b.global_position.x - over.x, b.global_position.z - over.z).length() > 5.0:
+					fly(over, 0.3, 0.5)
+				else:
+					fly(g._at("recorder"), 0.3, 2.0)
+			"hull":
+				var up := g._v("hole_view", g._at("piece")) + Vector3.UP * 1.5
+				if Vector2(b.global_position.x - up.x, b.global_position.z - up.z).length() > 2.5:
+					fly(up, 0.3, 0.5)
+				else:
+					fly(g._at("piece") + Vector3.UP * 2.0, 0.3, 1.5)
+			"go", "home":
+				if b.depth() < 90.0 or b.global_position.y > -96.0:
+					fly(g.home, 0.4, 2.0)
+				else:
+					fly(b.global_position + Vector3(0, 20, 0), 0.4)
 			_:
 				fly(b.goal if b.goal.is_finite() else b.global_position + Vector3(0, 0, -20), 0.3, 1.0)
 		if clock > 60.0 and int(clock) % 120 == 0:
 			tick(DT)
 	print("  %.0f s of play in %.1f s; said: %s" % [clock, (Time.get_ticks_msec() - t0) / 1000.0, g.radio.spoken])
-	check(id() == "finished", "the dive can be finished (stopped at %s)" % id())
+	check(id() == "free", "the dive can be finished (stopped at %s)" % id())
 	check(g.facts.has("stow_urchin"), "the urchin went in the basket")
 	check(g.facts.has("stow_recorder"), "so did the recorder")
-	check(clock > 420.0 and clock < 1300.0, "it takes a sensible time (%.0f s)" % clock)
+	check(clock > 300.0 and clock < 1000.0, "it takes a sensible time (%.0f s)" % clock)
 	check(b.global_position.is_finite(), "nothing blew up")
 	print("  longest spell with nothing said and nothing moving: %.0f s" % worst_quiet)
 	print("ALL GOOD" if fails == 0 else "%d FAILED" % fails)

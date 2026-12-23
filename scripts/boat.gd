@@ -312,7 +312,7 @@ func _claw(dt: float) -> void:
 		arm.held.global_position = arm.held.global_position.lerp(t * (arm.tip + (arm.tip - arm.elbow).normalized() * 0.16), 1.0 - exp(-dt * 16.0))
 	for i in basket.size():
 		if is_instance_valid(basket[i]):
-			var slot := Vector3((i % 3 - 1) * 0.21, 0.42, -1.75 + 0.12 * float(int(i / 3.0)))
+			var slot := Vector3((i % 3 - 1) * 0.21, 0.40 + 0.10 * float(int(i / 6.0)), -1.84 + 0.20 * float(int(i / 3.0) % 2))
 			basket[i].global_position = global_transform * slot
 
 

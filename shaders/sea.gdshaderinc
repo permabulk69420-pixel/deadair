@@ -10,8 +10,8 @@ global uniform vec4 other;          // xyz, w strength: one roaming light that i
 global uniform vec3 other_col;
 
 const vec3 SUN = vec3(0.24, 0.93, 0.27);
-const vec3 SUN_K = vec3(0.058, 0.0265, 0.0205);
-const vec3 AIR_K = vec3(0.080, 0.034, 0.028);
+const vec3 SUN_K = vec3(0.034, 0.0220, 0.0195);
+const vec3 AIR_K = vec3(0.052, 0.0275, 0.0235);
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -42,14 +42,14 @@ vec3 finish(vec3 c, vec2 frag) {
 }
 
 vec3 sun_at(float y) {
-	return vec3(4.6, 4.0, 3.3) * exp(min(y, 0.0) * SUN_K);
+	return vec3(6.4, 5.2, 4.0) * exp(min(y, 0.0) * SUN_K);
 }
 
 // The colour of the water itself, looking along dir from height y.
 vec3 water_col(float y, vec3 dir) {
 	float up = dir.y * 0.5 + 0.5;
 	float yy = min(y + (up - 0.62) * 34.0, 0.0);
-	vec3 c = vec3(0.075, 0.780, 1.020) * exp(yy * vec3(0.052, 0.0325, 0.0255));
+	vec3 c = vec3(0.060, 0.560, 0.840) * exp(yy * vec3(0.052, 0.0330, 0.0255));
 	// brighter toward the sun
 	float s = max(dot(dir, SUN), 0.0);
 	c += vec3(0.50, 0.95, 0.85) * pow(s, 6.0) * exp(min(y, 0.0) * 0.045);
@@ -63,6 +63,8 @@ vec3 through_water(vec3 c, vec3 cam, vec3 p) {
 	// deep water is dark but clear
 	float thick = murk * mix(0.62, 1.0, exp(min(cam.y, 0.0) * 0.02));
 	vec3 t = exp(-len * AIR_K * thick);
+	// and nothing at all past the edge of what we draw
+	t *= 1.0 - smoothstep(66.0, 100.0, len);
 	vec3 w = water_col(cam.y + dir.y * min(len, 30.0) * 0.4, dir);
 	return c * t + w * (1.0 - t);
 }
@@ -73,8 +75,8 @@ float cone(vec3 from, vec3 p) {
 	float l2 = dot(d, d);
 	float l = sqrt(l2);
 	float c = dot(d / l, lamp_dir);
-	float spot = smoothstep(0.78, 0.97, c) * 0.75 + smoothstep(0.955, 0.998, c) * 1.0 + smoothstep(0.2, 0.9, c) * 0.05;
-	return spot * 46.0 / (6.0 + l2 * 0.72);
+	float spot = smoothstep(0.62, 0.95, c) * 0.62 + smoothstep(0.93, 0.996, c) * 0.9 + smoothstep(0.1, 0.85, c) * 0.06;
+	return spot * 240.0 / (12.0 + l2 * 0.55);
 }
 
 struct Lit {
@@ -95,7 +97,7 @@ Lit light_at(vec3 p, vec3 n, vec3 v, float ao, float rough, float caustic) {
 	vec3 sun = sun_at(p.y);
 	float nl = max(dot(n, SUN), 0.0);
 	float shallow = exp(min(p.y, 0.0) * 0.040);
-	vec3 amb = water_col(p.y, normalize(n + vec3(0.0, 0.35, 0.0))) * 1.25;
+	vec3 amb = (water_col(p.y, normalize(n + vec3(0.0, 0.35, 0.0))) * 0.85 + sun * 0.055);
 	o.diffuse = sun * nl * (0.55 + caustic * 2.3 * shallow) * mix(0.55, 1.0, ao) + amb * ao;
 	o.spec = sun * gloss(n, v, SUN, rough) * (0.4 + caustic * shallow);
 	if (lamp_pow > 0.001) {

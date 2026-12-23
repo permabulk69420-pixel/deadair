@@ -92,7 +92,7 @@ struct Events {
                     for (int k = 0; k < 7; k++) e->mode(f * jit(ratio[k], 0.01f), 2.0f / (1.f + 0.3f * k), 0.30f - 0.025f * k);
                     e->tone(0.f, 0.006f, 0.5f, 0.22f, 1176.f, 1168.f, 0.1f);
                     e->noise(0.f, 0.001f, 0.012f, 0.5f, 1, 1900.f, 0, 0, 1.f);
-                } else {                        // the reply that is not quite an echo
+                } else {                        // anything else: two answering tones
                     e->dur = 4.5f;
                     e->tone(0.f, 0.05f, 0.7f, 0.30f, 784.f, 587.f, 0.35f, 0.25f);
                     e->tone(0.f, 0.08f, 0.9f, 0.24f, 790.f, 591.f, 0.35f);
@@ -102,19 +102,19 @@ struct Events {
                 }
             } break;
             case EVENT_CLAW_GRAB: {
-                e->dur = 0.9f; e->send = 0.2f;
+                e->dur = 0.9f; e->send = 0.2f; e->drive = 4.0f;
                 e->tone(0.f, 0.012f, 0.05f, 0.14f, 520.f, 880.f, 0.06f, 0.5f);      // motor taking up
                 e->noise(0.085f, 0.0005f, 0.012f, 1.0f, 0, jit(2800.f, 0.2f), 0, 0, 0.8f);
                 EventVoice *c = alloc(pos, true, 0.085f);                              // the fingers close
                 if (c) {
-                    c->dur = 0.8f; c->send = 0.25f; c->gain = g;
+                    c->dur = 0.8f; c->send = 0.25f; c->gain = g; c->drive = 4.0f;
                     c->mode(jit(370.f, 0.08f), 0.18f, 0.40f); c->mode(jit(910.f, 0.08f), 0.14f, 0.34f);
                     c->mode(jit(1780.f, 0.08f), 0.09f, 0.24f); c->mode(jit(3100.f, 0.08f), 0.05f, 0.12f);
                     c->noise(0.f, 0.0004f, 0.006f, 0.7f, 1, 2300.f, 0, 0, 0.8f);
                 }
             } break;
             case EVENT_CLAW_DROP: {
-                e->dur = 1.4f; e->send = 0.3f;
+                e->dur = 1.4f; e->send = 0.3f; e->drive = 6.0f;
                 e->tone(0.f, 0.002f, 0.07f, 0.45f, 240.f, 120.f, 0.03f, 0.7f);
                 e->noise(0.f, 0.001f, 0.035f, 0.9f, 0, jit(1900.f, 0.2f), 500.f, 0.05f, 0.8f);
                 e->mode(jit(430.f, 0.1f), 0.35f, 0.34f); e->mode(jit(1040.f, 0.1f), 0.26f, 0.26f);
@@ -128,7 +128,7 @@ struct Events {
                 }
             } break;
             case EVENT_BUMP: {
-                e->send = 0.3f;
+                e->send = 0.3f; e->drive = 6.0f;
                 if (param < 0.5f) {             // rock: crunch and thud
                     e->dur = 1.3f;
                     e->tone(0.f, 0.003f, 0.13f, 0.60f, jit(170.f, 0.1f), 58.f, 0.05f, 0.8f);
@@ -142,7 +142,6 @@ struct Events {
                     for (int k = 0; k < 8; k++) e->mode(f * jit(ratio[k], 0.02f), 1.5f / (1.f + 0.25f * k), 0.30f - 0.022f * k);
                     e->tone(0.f, 0.002f, 0.09f, 0.45f, 160.f, 70.f, 0.04f, 0.6f);
                     e->noise(0.f, 0.0005f, 0.015f, 0.8f, 0, 3200.f, 0, 0, 0.8f);
-                    e->drive = 0.6f;
                 } else {                        // glass: a bright, frightening knock
                     e->dur = 1.6f;
                     float f = jit(1240.f, 0.05f);
@@ -180,10 +179,10 @@ struct Events {
                 e->noise(0.f, 0.0002f, 0.001f, 0.6f, 2, 3000.f, 0, 0, 0.7f);
             } break;
             case EVENT_LIGHT_SWITCH: {
-                e->dur = 0.7f; e->send = 0.35f;
+                e->dur = 0.7f; e->send = 0.35f; e->drive = 3.0f;
                 e->mode(jit(1150.f, 0.06f), 0.035f, 0.4f); e->mode(jit(2900.f, 0.06f), 0.02f, 0.25f); e->mode(jit(420.f, 0.1f), 0.07f, 0.4f);
-                e->noise(0.f, 0.0002f, 0.002f, 0.9f, 2, 1800.f, 0, 0, 0.7f);
-                e->noise(0.045f, 0.0002f, 0.003f, 0.8f, 2, 1500.f, 0, 0, 0.7f);
+                e->noise(0.f, 0.0006f, 0.003f, 0.7f, 1, 2100.f, 0, 0, 0.8f);
+                e->noise(0.045f, 0.0006f, 0.004f, 0.6f, 1, 1600.f, 0, 0, 0.8f);
                 e->tone(0.05f, 0.03f, 0.14f, 0.06f, 600.f, 800.f, 0.05f, 0.6f);      // lamps striking
             } break;
             case EVENT_POWER_DOWN: {
@@ -262,13 +261,13 @@ struct Events {
             } break;
             case EVENT_RADIO_CLICK: {
                 bool closing = param >= 0.5f;
-                e->dur = 0.35f; e->send = 0.15f;
+                e->dur = 0.35f; e->send = 0.15f; e->drive = 3.0f;
                 e->noise(0.f, 0.0002f, 0.003f, 1.1f, 1, jit(1900.f, 0.08f), 0, 0, 0.8f);
                 e->mode(jit(closing ? 640.f : 980.f, 0.04f), 0.035f, 0.5f);
                 e->noise(0.012f, 0.008f, closing ? 0.035f : 0.08f, 0.30f, 1, 2000.f, 0, 0, 0.8f);
             } break;
             case EVENT_KNOB: {
-                e->dur = 0.3f; e->send = 0.3f;
+                e->dur = 0.3f; e->send = 0.3f; e->drive = 3.0f;
                 float f = jit(1900.f, 0.07f);
                 e->mode(f, 0.03f, 0.4f); e->mode(f * 1.81f, 0.02f, 0.25f); e->mode(jit(520.f, 0.1f), 0.07f, 0.4f);
                 e->noise(0.f, 0.0003f, 0.0025f, 0.7f, 2, 2500.f, 0, 0, 0.7f);

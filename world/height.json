@@ -1,0 +1,15 @@
+{
+ "origin": [
+  -200.0,
+  60.0
+ ],
+ "size": [
+  401,
+  581
+ ],
+ "cell": 1.0,
+ "x_step": 1.0,
+ "z_step": -1.0,
+ "format": "float32le",
+ "index": "h[iz*401+ix], x = -200+ix, z = 60-iz; bilinear"
+}

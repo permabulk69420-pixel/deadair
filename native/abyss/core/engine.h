@@ -24,7 +24,7 @@ struct Engine {
     Spatializer lsp[LOOP_COUNT][2];
     float lair[LOOP_COUNT] = {0};
     static constexpr int NC = 4;
-    CreatureSlot beast[NC];          // 0,1 long songs; 2,3 the other animal
+    CreatureSlot beast[NC];          // 0,1 long songs; 2,3 short calls
     static constexpr int NPAD = 8, NBIG = 2;
     PadVoice pad[NPAD], big[NBIG];
     float music_wait = 1.5f;
@@ -32,9 +32,13 @@ struct Engine {
     Rng rng;
     Controls ctl;
     float speed_s = 0.f;
+    float ambience_gain = 1.f;   // the harness mutes the sea to measure things alone
     // master
     DcBlock dcl, dcr;
-    float lim_env = 1.f;
+    float lim_env = 1.f, lim_held = 1.f;
+    int lim_hold = 0, lim_w = 0;
+    static constexpr int LOOK = 96;
+    float look_l[LOOK] = {0}, look_r[LOOK] = {0};
     float meter_sq = 0.f, meter_pk = 0.f;
     std::atomic<float> out_rms{0.f}, out_peak{0.f};
     // recorded clips
@@ -66,6 +70,7 @@ struct Engine {
 
     // takes over the command's reference to its clip
     void clip_command(ClipCmd c) {
+        c.fade = clampf(guard(c.fade, 0.1f), 0.f, 10.f);
         if (c.clip == nullptr) {
             for (auto &v : clipv)
                 if (v.used()) v.stop(c.fade, fs);
@@ -256,7 +261,7 @@ struct Engine {
         float spl[n] = {0}, spr[n] = {0};        // speech: nothing ducks this
         float mono[n], other[n];
 
-        sea.ambience(guard(c.depth, 10.f), l, r, sl, sr, n);
+        sea.ambience(guard(c.depth, 10.f), ambience_gain, l, r, sl, sr, n);
 
         // --- loops ---
         speed_s = clampf(std::fabs(guard(c.speed)), 0.f, 40.f);
@@ -267,8 +272,9 @@ struct Engine {
             V3 pos = sane(lc.pos);
             bool placed = length(pos) > 1e-4f;
             auto cabin = [&](float *m, Spatializer &sp, V3 p, float send) {
-                sp.update(p, C, fs, true, 1.f);
-                sp.process(m, al, ar, n, true);
+                // steady sources go without early reflections: the room send carries them
+                sp.update(p, C, fs, false, 1.4f / (0.4f + length(p - C.pos)));
+                sp.process(m, al, ar, n, false);
                 for (int i = 0; i < n; i++) rsend[i] += m[i] * send;
             };
             switch (kind) {
@@ -316,9 +322,8 @@ struct Engine {
         // --- one-shots ---
         for (auto &e : events.v) {
             if (!e.used) continue;
-            const bool waiting = e.delay >= n;
+            if (e.delay >= n) { e.delay -= n; continue; }
             e.render(mono, n);
-            if (waiting) continue;
             if (e.sea) {
                 outside(mono, sane(e.pos), e.sp, e.air_z, 5.f, 0.07f, e.send, l, r, sl, sr, n);
             } else if (!e.room) {
@@ -403,7 +408,7 @@ struct Engine {
 
         // --- master ---
         float peak = 0.f, sq = 0.f;
-        float att = 1.f - std::exp(-1.f / (0.0015f * fs)), rel = 1.f - std::exp(-1.f / (0.18f * fs));
+        float att = 1.f - std::exp(-5.f / LOOK), rel = 1.f - std::exp(-1.f / (0.18f * fs));
         // everything else makes way for speech: a fixed step down, then a
         // ceiling on whatever still crowds the speech band
         if (talking) talk_gain = tg;
@@ -424,11 +429,16 @@ struct Engine {
             if (talk > 0.f && cap_env > ceil_sq) cg = lerpf(1.f, std::sqrt(ceil_sq / cap_env), talk);
             cap_g += (cg - cap_g) * (cg < cap_g ? cap_att : cap_rel);
             float x = guard(dcl.tick(guard(bl * cap_g + spl[i]))), y = guard(dcr.tick(guard(br * cap_g + spr[i])));
-            // limiter: untouched below -4 dBFS, never reaches full scale
+            // look-ahead limiter: untouched below -2 dBFS, never reaches full scale
             float m = std::max(std::fabs(x), std::fabs(y));
-            float want = m > 0.63f ? 0.63f / m : 1.f;
-            lim_env += (want - lim_env) * (want < lim_env ? att : rel);
-            x = soft(x * lim_env); y = soft(y * lim_env);
+            float want = m > 0.8f ? 0.8f / m : 1.f;
+            if (want <= lim_held) { lim_held = want; lim_hold = LOOK; }
+            else if (--lim_hold <= 0) lim_held = want;
+            lim_env += (lim_held - lim_env) * (lim_held < lim_env ? att : rel);
+            float dx = look_l[lim_w], dy = look_r[lim_w];
+            look_l[lim_w] = x; look_r[lim_w] = y;
+            if (++lim_w >= LOOK) lim_w = 0;
+            x = soft(dx * lim_env); y = soft(dy * lim_env);
             ol[i] = x; orr[i] = y;
             peak = std::max(peak, std::max(std::fabs(x), std::fabs(y)));
             sq += 0.5f * (x * x + y * y);
@@ -445,7 +455,7 @@ struct Engine {
     Delay<(1 << 15)> halo_a, halo_b;
 
     static inline float soft(float x) {
-        const float T = 0.63f, C_ = 0.97f;
+        const float T = 0.8f, C_ = 0.97f;
         float a = std::fabs(x);
         if (a <= T) return x;
         float y = T + (C_ - T) * std::tanh((a - T) / (C_ - T));

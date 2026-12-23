@@ -15,7 +15,7 @@ uniform float rough_mul = 1.0;
 uniform vec3 emit = vec3(0.0);
 uniform float emit_pulse = 0.0;
 uniform float vary = 0.12;
-instance uniform float highlight = 0.0;
+uniform float vivid = 1.0;
 
 varying vec3 wpos;
 varying vec3 wn;
@@ -42,6 +42,7 @@ void fragment() {
 	vec3 n = normalize(T * inv * nxy.x - B * inv * nxy.y + gn * nz);
 	vec3 orm = texture(orm_tex, UV).rgb;
 	vec3 base = texture(albedo_tex, UV).rgb * tint;
+	base = max(mix(vec3(dot(base, vec3(0.30, 0.55, 0.15))), base, vivid), vec3(0.0));
 	base *= 1.0 + (COLOR.b - 0.5) * vary * 2.0;
 	float g = clamp(COLOR.g * growth_amt + (gn.y * 0.5) * growth_amt * noise3(wpos * 1.7), 0.0, 1.0);
 	base = mix(base, growth * (0.6 + 0.8 * noise3(wpos * 6.0)), g);
@@ -58,7 +59,6 @@ void fragment() {
 	vec3 c = base * (1.0 - metal * 0.8) * l.diffuse + l.spec * f0 * 9.0 + metal * f0 * water_col(wpos.y, reflect(-v, n)) * 0.8;
 	float beat = 1.0 - emit_pulse * (0.5 + 0.5 * sin(TIME * 1.7 + COLOR.b * 6.28 + wpos.x));
 	c += emit * COLOR.a * beat;
-	c += highlight * vec3(1.0, 0.72, 0.30) * (0.05 + 0.6 * pow(1.0 - max(dot(gn, v), 0.0), 2.0));
 	c += sonar_ring(wpos, n);
 	ALBEDO = finish(through_water(c, cam, wpos), FRAGCOORD.xy);
 }

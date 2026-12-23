@@ -69,6 +69,8 @@ func _v(k: String, other: Vector3) -> Vector3:
 	var m: Variant = ocean.marks.get(k)
 	if m is Vector3:
 		return m
+	if m is Dictionary and m.has("pos"):
+		m = m.pos
 	if m is Array and m.size() >= 3 and not m[0] is Array:
 		return Vector3(m[0], m[1], m[2])
 	return other
@@ -96,6 +98,10 @@ func _marks() -> void:
 		root.queue_free()
 	_item("recorder", _v("pt_recorder", Vector3(25, -108, -290)), 0.22)
 	_item("piece", _v("pt_piece", Vector3(25, -116, -286)), 0.26)
+	var bones := _v("whale", Vector3(-70, -116, -265))
+	var near := bones + Vector3(5.0, 0, 6.5)
+	near.y = ocean.bed.ground(near.x, near.z) + 0.55
+	_item("beacon", near, 0.24)
 	if has_meta(&"ship_hull"):
 		(get_meta(&"ship_hull") as Node3D).global_position = Vector3(home.x + 6.0, 0.0, home.z + 14.0)
 
@@ -106,9 +112,15 @@ func _item(n: String, at: Vector3, size: float) -> void:
 		m = get_meta(StringName(n))
 	else:
 		var mi := MeshInstance3D.new()
-		mi.mesh = BoxMesh.new()
-		(mi.mesh as BoxMesh).size = Vector3.ONE * 0.32
-		mi.material_override = ocean.thing("rust")
+		if n == "beacon" and ocean.buoy:
+			mi.mesh = ocean.buoy
+			mi.scale = Vector3.ONE * 0.42
+			for i in mi.mesh.get_surface_count():
+				mi.set_surface_override_material(i, ocean.blinker())
+		else:
+			mi.mesh = BoxMesh.new()
+			(mi.mesh as BoxMesh).size = Vector3.ONE * 0.32
+			mi.material_override = ocean.thing("rust")
 		add_child(mi)
 		set_meta(StringName(n), mi)
 		m = mi
@@ -155,6 +167,12 @@ func _script() -> void:
 			if facts.has("took_urchin"):
 				radio.say("sample3"),
 			"until": func() -> bool: return facts.has("stow_urchin") or not facts.has("took_urchin"), "nag": ["sample3"], "after": 22.0, "give_up": 80.0},
+		{"id": "more", "enter": func() -> void:
+			if facts.has("stow_urchin"):
+				radio.say("sample_more"),
+			"until": func() -> bool:
+				boat.goal = _urchin_at()
+				return _count("urchin") >= 3 or not facts.has("stow_urchin"), "nag": ["sample2", "sample3"], "after": 40.0, "give_up": 150.0},
 		{"id": "whale", "enter": func() -> void:
 			if facts.has("stow_urchin"):
 				radio.say("sample_ok")
@@ -182,10 +200,25 @@ func _script() -> void:
 			"until": func() -> bool: return boat.depth() > 98.0 and beat_t > 10.0, "nag": ["buoy1b"], "after": 45.0},
 		{"id": "ping", "enter": func() -> void:
 			facts.erase("pinged")
+			radio.say("beacon1")
 			radio.say("ping1")
 			boat.hint("knob")
-			boat.goal = _v("pt_recorder", Vector3(25, -108, -290)),
+			boat.goal = _at("beacon"),
 			"until": func() -> bool: return facts.has("pinged"), "nag": ["ping1"], "after": 18.0},
+		{"id": "bones", "enter": func() -> void: pass,
+			"until": func() -> bool: return _to("beacon") < 24.0, "nag": ["ping1", "nag_look"], "after": 45.0, "give_up": 200.0},
+		{"id": "beacon", "enter": func() -> void:
+			radio.say("bones1")
+			radio.say("beacon2")
+			sound.event("WHALE", _at("beacon") + Vector3(0, 60, 40), 0.25, 1.0)
+			boat.items.append(thing("beacon")),
+			"until": func() -> bool: return facts.has("stow_beacon"), "nag": ["beacon2", "sample3"], "after": 30.0, "give_up": 180.0},
+		{"id": "onward", "enter": func() -> void:
+			if facts.has("stow_beacon"):
+				radio.say("beacon_ok")
+			radio.say("wreckway1")
+			boat.goal = _at("recorder"),
+			"until": func() -> bool: return beat_t > 2.0},
 		{"id": "find", "enter": func() -> void: pass,
 			"until": func() -> bool: return _to("recorder") < 34.0, "nag": ["ping1"], "after": 50.0},
 		{"id": "wreck", "enter": func() -> void:
@@ -237,6 +270,9 @@ func _script() -> void:
 		{"id": "go", "enter": func() -> void:
 			_dark = 0.0
 			boat.hold = false
+			if not facts.has("stow_piece"):
+				boat.arm.held = null
+				boat._on_dropped(thing("piece"), true)
 			sound.event("POWER_UP", boat.global_transform * Vector3(0, 1, 0), 0.9)
 			radio.say("go1")
 			boat.hint("drive")
@@ -251,7 +287,13 @@ func _script() -> void:
 			radio.say("home2"),
 			"until": func() -> bool: return beat_t > 3.0 and not radio.busy()},
 		{"id": "black", "enter": func() -> void: rig.fade_to(1.0, 5.0),
-			"until": func() -> bool: return beat_t > 12.0},
+			"until": func() -> bool: return beat_t > 10.0},
+		{"id": "free", "enter": func() -> void:
+			# the story's done for today; the sea's still there
+			boat.place(home, 0.0)
+			boat.goal = Vector3.INF
+			rig.fade_to(0.0, 4.0),
+			"until": func() -> bool: return false},
 	]
 
 
@@ -265,6 +307,34 @@ func _index(id: String) -> int:
 func _on_stowed(i: Node3D) -> void:
 	facts["stow_" + String(i.get_meta(&"what", "thing"))] = true
 	sound.event("CHIME", boat.global_transform * Vector3(0, 1, -0.6), 0.5)
+
+
+func _count(what: String) -> int:
+	var n := 0
+	for i in boat.basket:
+		if is_instance_valid(i) and i.get_meta(&"what", "") == what:
+			n += 1
+	return n
+
+
+## Things worth a word the first time you see them.
+const SIGHTS := {"find_turtle": [Vector3(-3, -14, -48), 16.0], "find_arch": [Vector3(2.5, -27, -79), 24.0], "find_manta": [Vector3(4, -15, -112), 20.0],
+	"find_jelly": [Vector3(6, -34, -190), 24.0], "find_deepjelly": [Vector3(4, -92, -248), 22.0], "find_squid": [Vector3(20, -98, -262), 16.0]}
+
+
+func _notice() -> void:
+	if radio.busy() or beat >= _index("hole") or beat < _index("shallows") or beats[beat].id in ["claw", "stow", "more", "whale", "whale2"]:
+		return
+	for k: String in SIGHTS:
+		if facts.has(k) or boat.global_position.distance_to(SIGHTS[k][0]) > SIGHTS[k][1]:
+			continue
+		facts[k] = true
+		sound.event("CHIME", boat.global_transform * Vector3(0, 1, -0.6), 0.35, 1.0)
+		radio.say(k)
+		return
+	if not facts.has("hover1") and beat_t > 20.0 and boat.drove > 60.0 and boat.drive.is_held() and beat > _index("shallows"):
+		facts.hover1 = true
+		radio.say("hover1")
 
 
 func _to(n: String) -> float:
@@ -356,26 +426,30 @@ func step(dt: float) -> void:
 		var b := beats[beat]
 		if b.id in ["buoy", "shallows", "whale", "whale2", "edge", "over", "job"]:
 			boat.goal = _next_light()
-		if b.until.call() or beat_t > float(b.get("give_up", INF)):
+		# let her finish the sentence, unless something's happening that won't wait
+		var talking: bool = radio.busy() and not b.id in ["hole", "piece", "dead", "sample", "claw", "seek", "wakes", "whale", "whale2"]
+		if (b.until.call() and not talking) or beat_t > float(b.get("give_up", INF)):
 			_next()
 		elif b.has("nag") and not radio.busy() and beat_t > float(b.after) * (_nagged + 1) and _nagged < 4:
 			var lines: Array = b.nag
 			radio.say(lines[_nagged % lines.size()])
 			_nagged += 1
+	_notice()
 	_hear(dt)
 
 
 func _hear(dt: float) -> void:
 	var s := boat.global_transform
+	sound.cabin = s
 	sound.put(&"set_listener", [rig.head_transform()])
 	sound.put(&"set_cabin", [s])
 	sound.put(&"set_depth", [boat.depth()])
 	sound.put(&"set_speed", [boat.speed()])
 	var c := boat.cabin
 	sound.loop("CABIN_HUM", s * Vector3(0, 0.8, 0.5), c, c)
-	sound.loop("AIR", s * Vector3(-0.2, 1.1, 0.5), 0.8, 0.0)
+	sound.loop("AIR", s * Vector3(-0.2, 1.1, 0.5), 1.0, 0.0)
 	sound.loop("SONAR_IDLE", s * Vector3(0, 0.98, -0.6), 0.5 * c)
-	sound.loop("THRUSTER", s * Vector3(0, 0.6, 1.4), clampf(boat.wish.length() * 0.8, 0.0, 1.0) * c, clampf(boat.wish.length(), 0.0, 1.0))
+	sound.loop("THRUSTER", s * Vector3(0, 0.6, 1.4), clampf(boat.wish.length() * 0.9, 0.0, 1.0) * c, clampf(-boat.wish.z + absf(boat.wish.y) * 0.5 + absf(boat.wish.x) * 0.3, -1.0, 1.0), clampf(boat.strain * 2.0, 0.0, 1.0))
 	sound.loop("WATER_RUSH", s * Vector3(0, 1.4, -1.2), clampf(boat.speed() / Sub.AHEAD, 0.0, 1.0), clampf(boat.speed() / Sub.AHEAD, 0.0, 1.0))
 	sound.loop("ARM_SERVO", s * boat.arm.tip, clampf(boat.arm.moving * 0.5, 0.0, 1.0) * c, clampf(boat.arm.moving * 0.4, 0.0, 1.0))
 	sound.loop("RADIO_LINE", s * Vector3(0.3, 1.9, 0.2), 0.35 if radio.now != "" and not radio.now in ["back1", "back2", "hide1", "go1"] else 0.0)

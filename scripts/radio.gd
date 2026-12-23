@@ -20,13 +20,11 @@ func open(s: Sound) -> void:
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://voice/lines.json")) if FileAccess.file_exists("res://voice/lines.json") else null
 	if d is Dictionary:
 		lines = d
-	var i := 0
 	for id: String in lines:
 		var pcm := pcm_of("res://voice/%s.wav" % id)
 		if not pcm.is_empty():
-			_ids[id] = i
-			sound.load_clip(i, pcm.data, pcm.rate)
-			i += 1
+			_ids[id] = true
+			sound.load_clip(id, pcm.data, pcm.rate)
 
 
 static func pcm_of(path: String) -> Dictionary:
@@ -88,4 +86,4 @@ func tick(dt: float) -> void:
 	spoken.append(now)
 	left = seconds(now) + 0.1
 	if _ids.has(now):
-		sound.play_clip(_ids[now])
+		sound.play_clip(now)

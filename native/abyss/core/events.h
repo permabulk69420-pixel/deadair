@@ -91,6 +91,17 @@ struct EventVoice {
             NoiseLayer &z = nz[k];
             if (z.glide > 0.f && t > z.start) z.f.set(z.hz_end + (z.hz - z.hz_end) * std::exp(-(t - z.start) / z.glide), z.q, fs);
         }
+        // decays run as recursions, re-seeded each block, rather than exp() per sample
+        float nd[NN], nk[NN], td[NT], tk[NT], gd[NT], gk[NT];
+        for (int k = 0; k < nn; k++) {
+            float a = std::max(t - nz[k].start, 0.f);
+            nd[k] = std::exp(-a / nz[k].dec); nk[k] = std::exp(-inv / nz[k].dec);
+        }
+        for (int k = 0; k < nt; k++) {
+            float a = std::max(t - tn[k].start, 0.f);
+            td[k] = std::exp(-a / tn[k].dec); tk[k] = std::exp(-inv / tn[k].dec);
+            gd[k] = std::exp(-a / tn[k].glide); gk[k] = std::exp(-inv / tn[k].glide);
+        }
         float e = 0;
         for (int i = 0; i < n; i++) {
             if (delay > 0) { delay--; out[i] = 0.f; continue; }
@@ -119,7 +130,8 @@ struct EventVoice {
                 NoiseLayer &z = nz[k];
                 float a = t - z.start;
                 if (a < 0.f) continue;
-                float env = smooth01(a / z.att) * std::exp(-a / z.dec);
+                float env = smooth01(a / z.att) * nd[k];
+                nd[k] *= nk[k];
                 if (env < 1e-5f && a > z.att) continue;
                 float g = 1.f;
                 if (z.grain > 0.f) {
@@ -138,10 +150,13 @@ struct EventVoice {
                 Tone &o = tn[k];
                 float a = t - o.start;
                 if (a < 0.f) continue;
-                float env = smooth01(a / o.att) * std::exp(-a / o.dec);
-                float f = o.f1 + (o.f0 - o.f1) * std::exp(-a / o.glide);
-                o.ph += f * inv; o.ph -= std::floor(o.ph);
-                y += (sinc1(o.ph) + o.harm * (sinc1(2.f * o.ph) * 0.6f + sinc1(3.f * o.ph) * 0.35f)) * env * o.amp;
+                float env = smooth01(a / o.att) * td[k];
+                float f = o.f1 + (o.f0 - o.f1) * gd[k];
+                td[k] *= tk[k]; gd[k] *= gk[k];
+                o.ph += f * inv; o.ph -= (int)o.ph;
+                float sm = sinc1(o.ph);
+                if (o.harm > 0.f) sm += o.harm * (sinc1(2.f * o.ph) * 0.6f + sinc1(3.f * o.ph) * 0.35f);
+                y += sm * env * o.amp;
             }
             if (drive > 0.f) y = y / std::sqrt(1.f + drive * y * y);
             y *= gain * smooth01((dur - t) / 0.06f);

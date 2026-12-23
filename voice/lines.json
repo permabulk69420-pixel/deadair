@@ -1,0 +1,134 @@
+{
+ "radio1": {
+  "text": "Morning. Marlow here, up on the ship. How's the view?",
+  "seconds": 2.752
+ },
+ "drive1": {
+  "text": "Left hand first. Take hold of the handle, and push it where you want to go.",
+  "seconds": 4.624
+ },
+ "drive1b": {
+  "text": "The handle by your left hand. Grab it, and push forward.",
+  "seconds": 3.859
+ },
+ "drive2": {
+  "text": "Lovely. Up and down work the same way. Lift it, and you'll rise.",
+  "seconds": 3.692
+ },
+ "buoy1": {
+  "text": "See the yellow lights? Follow those. They'll take you down to the edge.",
+  "seconds": 4.966
+ },
+ "buoy1b": {
+  "text": "Look for a yellow light, and head for it.",
+  "seconds": 2.267
+ },
+ "shallows1": {
+  "text": "Take your time through here. It's the only pretty part.",
+  "seconds": 3.679
+ },
+ "sample1": {
+  "text": "While you're there, I could use one of those glowing urchins. Right hand works the claw.",
+  "seconds": 5.004
+ },
+ "sample1b": {
+  "text": "Take the handle by your right hand. The arm outside does whatever you do.",
+  "seconds": 4.689
+ },
+ "sample2": {
+  "text": "Just touch it with the claw. It'll hold on by itself.",
+  "seconds": 3.699
+ },
+ "sample3": {
+  "text": "Now bring it back over the basket, and let go.",
+  "seconds": 2.557
+ },
+ "sample_ok": {
+  "text": "Perfect. That's lunch money.",
+  "seconds": 2.439
+ },
+ "whale1": {
+  "text": "Oh. Look up. Quick, look up.",
+  "seconds": 1.827
+ },
+ "whale2": {
+  "text": "Never gets old, does it?",
+  "seconds": 1.652
+ },
+ "edge1": {
+  "text": "That's the edge. It drops about eighty metres from here. Straight over, and down.",
+  "seconds": 5.646
+ },
+ "lights1": {
+  "text": "It'll get dark fast. There's a pull above your head for the lights.",
+  "seconds": 3.427
+ },
+ "lights1b": {
+  "text": "Above your head. Reach up, and pull.",
+  "seconds": 2.934
+ },
+ "job1": {
+  "text": "You're looking for the Halcyon. Went down in March, all hands. We want her recorder. It's an orange box.",
+  "seconds": 5.417
+ },
+ "ping1": {
+  "text": "Can't see a thing? Hit the big knob in the middle. Sonar'll show you what's there.",
+  "seconds": 4.032
+ },
+ "wreck1": {
+  "text": "There she is.",
+  "seconds": 1.157
+ },
+ "wreck2": {
+  "text": "The recorder should be in the back half, near the top. Mind the edges.",
+  "seconds": 4.204
+ },
+ "recorder1": {
+  "text": "That's it. That's the one. Get it in the basket.",
+  "seconds": 4.036
+ },
+ "recorder_ok": {
+  "text": "Good work. Before you come up, have a look at the hull for me. They said she hit something.",
+  "seconds": 5.331
+ },
+ "hole1": {
+  "text": "That's not right. That hole goes the wrong way. Something came up through her.",
+  "seconds": 5.241
+ },
+ "piece1": {
+  "text": "What's that? Down in the hole. The black thing. Can you reach it?",
+  "seconds": 3.212
+ },
+ "piece2": {
+  "text": "That isn't part of the ship.",
+  "seconds": 1.707
+ },
+ "dead1": {
+  "text": "Your lights just went. Can you hear me? Don't",
+  "seconds": 3.715
+ },
+ "back1": {
+  "text": "There you are.",
+  "seconds": 1.275
+ },
+ "back2": {
+  "text": "Stay still. Leave the lights off. It's looking for what you've got.",
+  "seconds": 6.02
+ },
+ "hide1": {
+  "text": "Not yet.",
+  "seconds": 1.15
+ },
+ "go1": {
+  "text": "Now. Go. Follow the yellow lights home.",
+  "seconds": 4.89
+ },
+ "home1": {
+  "text": "There you are! You've been off the air for nine minutes. I couldn't reach you at all.",
+  "seconds": 5.226
+ },
+ "home2": {
+  "text": "What do you mean, I told you to stay still?",
+  "seconds": 2.237
+ }
+}

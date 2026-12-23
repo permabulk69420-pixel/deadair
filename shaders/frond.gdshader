@@ -38,7 +38,7 @@ void fragment() {
 	Lit l = light_at(wpos, n, v, mix(0.45, 1.0, up), 0.55, 0.12);
 	// sun coming through the leaf from behind
 	float thru = pow(max(dot(-v, SUN) * 0.5 + 0.5, 0.0), 2.5);
-	vec3 c = a.rgb * (l.diffuse + sun_at(wpos.y) * thru * vec3(0.75, 0.95, 0.25) * 0.9) + l.spec * 0.12;
+	vec3 c = a.rgb * (l.diffuse + sun_at(wpos.y) * thru * vec3(1.10, 1.00, 0.22) * 1.3) + l.spec * 0.12;
 	c += sonar_ring(wpos, n) * 0.5;
 	ALBEDO = finish(through_water(c, cam, wpos), FRAGCOORD.xy);
 }

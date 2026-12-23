@@ -9,16 +9,17 @@ const PROP_LOD := 26.0
 
 ## texture set, metallic, growth, roughness, emission colour, emission pulse
 const LOOK := {
-	"rock": ["rock", 0.0, 0.45, 1.0, Vector3.ZERO, 0.0], "reef": ["reef", 0.0, 0.2, 1.0, Vector3.ZERO, 0.0],
-	"coral": ["coral", 0.0, 0.0, 0.9, Vector3(0.05, 0.25, 0.35), 0.4], "bone": ["bone", 0.0, 0.35, 1.0, Vector3.ZERO, 0.0],
-	"rust": ["rust", 0.35, 0.5, 1.0, Vector3.ZERO, 0.0], "hull_paint": ["hull_paint", 0.1, 0.6, 1.0, Vector3.ZERO, 0.0],
-	"wood": ["wood", 0.0, 0.5, 1.0, Vector3.ZERO, 0.0], "lamp": ["hull_paint", 0.0, 0.0, 0.6, Vector3(5.5, 3.9, 0.8), 0.6],
+	"rock": [0.0, 0.45, 1.0, Vector3.ZERO, 0.0, 1.0], "reef": [0.0, 0.2, 1.0, Vector3.ZERO, 0.0, 1.2],
+	"coral": [0.0, 0.0, 0.9, Vector3(0.05, 0.25, 0.35), 0.4, 1.9], "bone": [0.0, 0.35, 1.0, Vector3.ZERO, 0.0, 1.0],
+	"sponge": [0.0, 0.0, 0.9, Vector3(0.12, 0.75, 0.95), 0.5, 1.5], "melt": [0.55, 0.0, 1.5, Vector3.ZERO, 0.0, 0.6],
+	"rust": [0.35, 0.5, 1.0, Vector3.ZERO, 0.0, 1.0], "hull": [0.1, 0.6, 1.0, Vector3.ZERO, 0.0, 1.1],
+	"wood": [0.0, 0.5, 1.0, Vector3.ZERO, 0.0, 1.0], "paint": [0.0, 0.35, 0.9, Vector3(5.5, 3.6, 0.7), 0.6, 1.2],
 }
 
 var bed: Seabed
 var marks := {}
 var urchins: Array[Node3D] = []
-var pieces := {}
+var buoy: Mesh = null
 var _mats := {}
 var _terrain := {}          ## Vector2i -> [near, far]
 var _batches: Array = []    ## [MultiMeshInstance3D, centre, radius, near?]
@@ -43,29 +44,35 @@ func tex(n: String) -> Texture2D:
 	return load(p) if ResourceLoader.exists(p) else null
 
 
+## Material by texture-set name, e.g. coral_pink, hull_red. The family decides how it behaves.
 func thing(kind: String) -> ShaderMaterial:
-	var key := "coral"
-	var best := 0
-	for k: String in LOOK:
-		if kind.to_lower().contains(k) and k.length() > best:
-			key = k
-			best = k.length()
-	if best == 0:
-		key = "rock"
-	if _mats.has(key):
-		return _mats[key]
-	var l: Array = LOOK[key]
+	var name_ := kind.to_lower()
+	if _mats.has(name_):
+		return _mats[name_]
+	var set_ := name_ if ResourceLoader.exists("res://textures/%s_albedo.png" % name_) else "rock"
+	var family := set_.get_slice("_", 0)
+	var l: Array = LOOK.get(family, LOOK["rock"])
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/thing.gdshader")
 	for s in ["albedo", "normal", "orm"]:
-		m.set_shader_parameter(s + "_tex", tex("%s_%s" % [l[0], s]))
+		m.set_shader_parameter(s + "_tex", tex("%s_%s" % [set_, s]))
 	m.set_shader_parameter(&"caustics", tex("caustics"))
-	m.set_shader_parameter(&"metallic", l[1])
-	m.set_shader_parameter(&"growth_amt", l[2])
-	m.set_shader_parameter(&"rough_mul", l[3])
-	m.set_shader_parameter(&"emit", l[4])
-	m.set_shader_parameter(&"emit_pulse", l[5])
-	_mats[key] = m
+	m.set_shader_parameter(&"metallic", l[0])
+	m.set_shader_parameter(&"growth_amt", l[1])
+	m.set_shader_parameter(&"rough_mul", l[2])
+	m.set_shader_parameter(&"emit", l[3])
+	m.set_shader_parameter(&"emit_pulse", l[4])
+	m.set_shader_parameter(&"vivid", l[5])
+	if family == "melt":
+		m.set_shader_parameter(&"tint", Vector3(0.22, 0.23, 0.27))
+	_mats[name_] = m
+	return m
+
+
+func blinker() -> ShaderMaterial:
+	var m := thing("paint_yellow").duplicate() as ShaderMaterial
+	m.set_shader_parameter(&"emit", Vector3(9.0, 5.5, 0.9))
+	m.set_shader_parameter(&"emit_pulse", 1.0)
 	return m
 
 
@@ -173,6 +180,8 @@ func _load_props() -> void:
 		meshes[String(mi.name)] = mi
 	if not FileAccess.file_exists("res://world/placement.json"):
 		return
+	if meshes.has("buoy"):
+		buoy = (meshes["buoy"] as MeshInstance3D).mesh.duplicate()
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://world/placement.json"))
 	if not d is Dictionary:
 		return
@@ -209,7 +218,7 @@ func _load_props() -> void:
 func _batch(prop: String, src: MeshInstance3D, ts: Array, lod: int, has_far: bool) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = src.mesh.duplicate() if false else src.mesh
+	mm.mesh = src.mesh
 	mm.instance_count = ts.size()
 	var c := Vector3.ZERO
 	for t: Transform3D in ts:
@@ -223,7 +232,11 @@ func _batch(prop: String, src: MeshInstance3D, ts: Array, lod: int, has_far: boo
 	mi.multimesh = mm
 	mi.position = c
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.material_override = _mat_for(prop, src.mesh.surface_get_material(0))
+	if src.mesh.get_surface_count() == 1:
+		mi.material_override = _mat_for(prop, src.mesh.surface_get_material(0))
+	else:
+		for i in src.mesh.get_surface_count():
+			src.mesh.surface_set_material(i, _mat_for(prop, src.mesh.surface_get_material(i)) if not src.mesh.surface_get_material(i) is ShaderMaterial else src.mesh.surface_get_material(i))
 	add_child(mi)
 	_batches.append([mi, c, r, lod, has_far, 85.0 if src.mesh.get_aabb().size.length() > 5.0 else 48.0])
 
@@ -291,11 +304,55 @@ static func fish_mesh() -> ArrayMesh:
 	return st.commit()
 
 
+func _animal(file: String, node: String) -> Mesh:
+	var p := "res://world/%s.glb" % file
+	if not ResourceLoader.exists(p):
+		return null
+	var r := (load(p) as PackedScene).instantiate()
+	var mi := r.find_child(node, true, false) as MeshInstance3D
+	var m: Mesh = mi.mesh if mi else null
+	r.free()
+	return m
+
+
+## Slow animals that go round and round: how = 0 manta, 1 turtle, 2 jelly, 3 squid.
+func drift(file: String, node: String, how: int, centre: Vector3, spread: Vector3, count: int, size: Vector2, look := {}) -> void:
+	var mesh := _animal(file, node)
+	if mesh == null:
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_custom_data = true
+	mm.mesh = mesh
+	mm.instance_count = count
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(centre) + how
+	for i in count:
+		mm.set_instance_transform(i, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * rng.randf_range(size.x, size.y)), Vector3.ZERO))
+		mm.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/%s.gdshader" % ("jelly" if how == 2 else "life"))
+	m.set_shader_parameter(&"centre", centre)
+	m.set_shader_parameter(&"spread", spread)
+	m.set_shader_parameter(&"how", how)
+	for k in look:
+		m.set_shader_parameter(k, look[k])
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.custom_aabb = AABB(centre - spread * 1.6 - Vector3.ONE * 6.0, spread * 3.2 + Vector3.ONE * 12.0)
+	add_child(mi)
+	_schools.append([mi, centre, maxf(spread.x, spread.z)])
+
+
 func school(centre: Vector3, count: int, size: float, look: Dictionary) -> MultiMeshInstance3D:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
-	mm.mesh = fish_mesh()
+	var kind: String = look.get("mesh", "fish_a")
+	var fm := _animal(kind, kind)
+	mm.mesh = fm if fm else fish_mesh()
 	mm.instance_count = count
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(centre)
@@ -308,20 +365,21 @@ func school(centre: Vector3, count: int, size: float, look: Dictionary) -> Multi
 	m.shader = load("res://shaders/fish.gdshader")
 	m.set_shader_parameter(&"centre", centre)
 	for k in look:
-		m.set_shader_parameter(k, look[k])
+		if k != "mesh":
+			m.set_shader_parameter(k, look[k])
 	mi.material_override = m
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.custom_aabb = AABB(centre - Vector3.ONE * 40.0, Vector3.ONE * 80.0)
 	add_child(mi)
-	_schools.append([mi, centre])
+	_schools.append([mi, centre, 15.0])
 	return mi
 
 
 func _fish() -> void:
 	var silver := {"spread": Vector3(6, 2.6, 6), "roam": 15.0, "pace": 0.012, "stripe_amt": 0.0}
-	var gold := {"spread": Vector3(3.2, 1.6, 3.2), "roam": 7.0, "pace": 0.016, "back": Vector3(0.55, 0.30, 0.03), "flank": Vector3(1.0, 0.72, 0.12), "stripe": Vector3(0.1, 0.2, 0.6), "stripe_amt": 0.8}
-	var blue := {"spread": Vector3(4.5, 1.8, 4.5), "roam": 9.0, "pace": 0.014, "back": Vector3(0.02, 0.10, 0.55), "flank": Vector3(0.10, 0.45, 1.0), "stripe": Vector3(1.0, 0.85, 0.1), "stripe_amt": 0.7}
-	var lantern := {"spread": Vector3(5, 3, 5), "roam": 10.0, "pace": 0.008, "back": Vector3(0.02, 0.02, 0.03), "flank": Vector3(0.10, 0.12, 0.16), "stripe": Vector3(0.1, 0.8, 1.0), "stripe_amt": 1.0, "glow": 0.5}
+	var gold := {"mesh": "fish_b", "spread": Vector3(3.2, 1.6, 3.2), "roam": 7.0, "pace": 0.016, "back": Vector3(0.55, 0.30, 0.03), "flank": Vector3(1.0, 0.72, 0.12), "stripe": Vector3(0.1, 0.2, 0.6), "stripe_amt": 0.8}
+	var blue := {"mesh": "fish_c", "spread": Vector3(4.5, 1.8, 4.5), "roam": 9.0, "pace": 0.014, "back": Vector3(0.02, 0.10, 0.55), "flank": Vector3(0.10, 0.45, 1.0), "stripe": Vector3(1.0, 0.85, 0.1), "stripe_amt": 0.7}
+	var lantern := {"mesh": "fish_d", "spread": Vector3(5, 3, 5), "roam": 10.0, "pace": 0.008, "back": Vector3(0.02, 0.02, 0.03), "flank": Vector3(0.10, 0.12, 0.16), "stripe": Vector3(0.1, 0.8, 1.0), "stripe_amt": 1.0, "glow": 0.5}
 	for e in [[Vector3(-8, 9, -34), 220, 0.34, silver], [Vector3(14, 5, -52), 70, 0.30, gold], [Vector3(-22, 5, -78), 90, 0.32, blue],
 			[Vector3(18, 9, -108), 260, 0.30, silver], [Vector3(-10, 5, -128), 80, 0.34, gold], [Vector3(6, 6, -156), 110, 0.32, blue],
 			[Vector3(-10, 10, -246), 60, 0.22, lantern], [Vector3(34, 9, -276), 50, 0.20, lantern]]:
@@ -329,6 +387,11 @@ func _fish() -> void:
 		var g := bed.ground(p.x, p.z)
 		p.y = minf((g if g > -900.0 else -30.0) + p.y, -5.0)
 		school(p, e[1], e[2], e[3])
+	drift("manta", "manta", 0, Vector3(4, -15, -112), Vector3(26, 4, 20), 4, Vector2(0.8, 1.25))
+	drift("turtle", "turtle", 1, Vector3(-3, -14, -48), Vector3(16, 4, 14), 3, Vector2(0.9, 1.2))
+	drift("jelly", "jelly_a", 2, Vector3(6, -30, -190), Vector3(26, 22, 26), 34, Vector2(0.6, 1.7), {"glow": Vector3(0.35, 0.5, 1.1)})
+	drift("jelly", "jelly_b", 2, Vector3(4, -92, -248), Vector3(38, 17, 34), 30, Vector2(0.6, 1.6), {"glow": Vector3(1.5, 0.30, 0.45)})
+	drift("squid", "squid", 3, Vector3(20, -98, -262), Vector3(20, 7, 18), 7, Vector2(0.7, 1.2))
 
 
 # --- every frame ---------------------------------------------------------------
@@ -354,4 +417,4 @@ func tick(dt: float, eye: Vector3) -> void:
 		var near: bool = d < PROP_LOD
 		b[0].visible = (d < b[5]) and (near if b[3] == 0 and b[4] else (not near if b[3] == 1 else true))
 	for s in _schools:
-		s[0].visible = eye.distance_to(s[1]) < 75.0
+		s[0].visible = eye.distance_to(s[1]) < 62.0 + s[2]

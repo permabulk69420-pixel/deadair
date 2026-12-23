@@ -87,8 +87,8 @@ func whale_pass(at: Vector3, yaw: float) -> void:
 	var f := Vector3(-sin(yaw), 0, -cos(yaw))
 	var r := Vector3(cos(yaw), 0, -sin(yaw))
 	var y := maxf(at.y + 9.5, -20.0) if at.y < -14.0 else -5.0
-	_whale_a = Vector3(at.x, minf(y, -5.5), at.z) + r * 62.0 + f * 38.0
-	_whale_d = (-r * 1.0 - f * 0.28).normalized()
+	_whale_a = Vector3(at.x, minf(y, -5.5), at.z) + r * 54.0 + f * 27.0
+	_whale_d = (-r * 1.0 - f * 0.30).normalized()
 	_whale_t = 0.0
 	sound.event("WHALE", _whale_a, 1.0, 0.0)
 
