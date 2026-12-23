@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccxhpt6ykcg8t"
-path="res://.godot/imported/sub_white_normal.png-a6d2fe7c5013151eee16ce95cd038efb.ctex"
+path.bptc="res://.godot/imported/sub_white_normal.png-a6d2fe7c5013151eee16ce95cd038efb.bptc.ctex"
+path.astc="res://.godot/imported/sub_white_normal.png-a6d2fe7c5013151eee16ce95cd038efb.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_white_normal.png"
-dest_files=["res://.godot/imported/sub_white_normal.png-a6d2fe7c5013151eee16ce95cd038efb.ctex"]
+dest_files=["res://.godot/imported/sub_white_normal.png-a6d2fe7c5013151eee16ce95cd038efb.bptc.ctex", "res://.godot/imported/sub_white_normal.png-a6d2fe7c5013151eee16ce95cd038efb.astc.ctex"]
 
 [params]
 

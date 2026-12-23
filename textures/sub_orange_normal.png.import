@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bu5fgj05vl2l4"
-path="res://.godot/imported/sub_orange_normal.png-46b543bdcae046e037c3e81a2be36163.ctex"
+path.bptc="res://.godot/imported/sub_orange_normal.png-46b543bdcae046e037c3e81a2be36163.bptc.ctex"
+path.astc="res://.godot/imported/sub_orange_normal.png-46b543bdcae046e037c3e81a2be36163.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_orange_normal.png"
-dest_files=["res://.godot/imported/sub_orange_normal.png-46b543bdcae046e037c3e81a2be36163.ctex"]
+dest_files=["res://.godot/imported/sub_orange_normal.png-46b543bdcae046e037c3e81a2be36163.bptc.ctex", "res://.godot/imported/sub_orange_normal.png-46b543bdcae046e037c3e81a2be36163.astc.ctex"]
 
 [params]
 

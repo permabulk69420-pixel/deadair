@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccvl5yw7jv8cw"
-path="res://.godot/imported/paint_yellow_albedo.png-438c0693af5a73ceacb28c9035596fb7.ctex"
+path.bptc="res://.godot/imported/paint_yellow_albedo.png-438c0693af5a73ceacb28c9035596fb7.bptc.ctex"
+path.astc="res://.godot/imported/paint_yellow_albedo.png-438c0693af5a73ceacb28c9035596fb7.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/paint_yellow_albedo.png"
-dest_files=["res://.godot/imported/paint_yellow_albedo.png-438c0693af5a73ceacb28c9035596fb7.ctex"]
+dest_files=["res://.godot/imported/paint_yellow_albedo.png-438c0693af5a73ceacb28c9035596fb7.bptc.ctex", "res://.godot/imported/paint_yellow_albedo.png-438c0693af5a73ceacb28c9035596fb7.astc.ctex"]
 
 [params]
 

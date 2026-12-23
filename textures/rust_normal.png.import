@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crdrwia3ib5mg"
-path="res://.godot/imported/rust_normal.png-135b47ad3d75fe0f9407e82cb14f30dc.ctex"
+path.bptc="res://.godot/imported/rust_normal.png-135b47ad3d75fe0f9407e82cb14f30dc.bptc.ctex"
+path.astc="res://.godot/imported/rust_normal.png-135b47ad3d75fe0f9407e82cb14f30dc.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/rust_normal.png"
-dest_files=["res://.godot/imported/rust_normal.png-135b47ad3d75fe0f9407e82cb14f30dc.ctex"]
+dest_files=["res://.godot/imported/rust_normal.png-135b47ad3d75fe0f9407e82cb14f30dc.bptc.ctex", "res://.godot/imported/rust_normal.png-135b47ad3d75fe0f9407e82cb14f30dc.astc.ctex"]
 
 [params]
 

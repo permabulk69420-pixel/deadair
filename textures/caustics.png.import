@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bim1gq7fm2oei"
-path="res://.godot/imported/caustics.png-c61a0858b501dde876c4e3d417abc35a.ctex"
+path.bptc="res://.godot/imported/caustics.png-c61a0858b501dde876c4e3d417abc35a.bptc.ctex"
+path.astc="res://.godot/imported/caustics.png-c61a0858b501dde876c4e3d417abc35a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/caustics.png"
-dest_files=["res://.godot/imported/caustics.png-c61a0858b501dde876c4e3d417abc35a.ctex"]
+dest_files=["res://.godot/imported/caustics.png-c61a0858b501dde876c4e3d417abc35a.bptc.ctex", "res://.godot/imported/caustics.png-c61a0858b501dde876c4e3d417abc35a.astc.ctex"]
 
 [params]
 

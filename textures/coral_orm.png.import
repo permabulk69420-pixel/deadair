@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://w6oeb3jfxkiv"
-path="res://.godot/imported/coral_orm.png-ff6997f9920f9651f853bb8f095c9b01.ctex"
+path.bptc="res://.godot/imported/coral_orm.png-ff6997f9920f9651f853bb8f095c9b01.bptc.ctex"
+path.astc="res://.godot/imported/coral_orm.png-ff6997f9920f9651f853bb8f095c9b01.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/coral_orm.png"
-dest_files=["res://.godot/imported/coral_orm.png-ff6997f9920f9651f853bb8f095c9b01.ctex"]
+dest_files=["res://.godot/imported/coral_orm.png-ff6997f9920f9651f853bb8f095c9b01.bptc.ctex", "res://.godot/imported/coral_orm.png-ff6997f9920f9651f853bb8f095c9b01.astc.ctex"]
 
 [params]
 

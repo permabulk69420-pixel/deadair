@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csqwn3vdamitd"
-path="res://.godot/imported/reef_normal.png-2105db225b3a3e8b05ab76d219870d30.ctex"
+path.bptc="res://.godot/imported/reef_normal.png-2105db225b3a3e8b05ab76d219870d30.bptc.ctex"
+path.astc="res://.godot/imported/reef_normal.png-2105db225b3a3e8b05ab76d219870d30.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/reef_normal.png"
-dest_files=["res://.godot/imported/reef_normal.png-2105db225b3a3e8b05ab76d219870d30.ctex"]
+dest_files=["res://.godot/imported/reef_normal.png-2105db225b3a3e8b05ab76d219870d30.bptc.ctex", "res://.godot/imported/reef_normal.png-2105db225b3a3e8b05ab76d219870d30.astc.ctex"]
 
 [params]
 

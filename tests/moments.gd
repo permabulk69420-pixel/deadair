@@ -233,3 +233,15 @@ func m_sonar() -> void:
 	g.rig.camera.fov = 28
 	await shoot("sonar_zoom", 0, -43)
 	g.rig.camera.fov = 95
+
+
+func m_icon() -> void:
+	at(Vector3(-4, -23, -104), 0)
+	jump("whale")
+	for c in b.find_children("*", "MeshInstance3D", true, false):
+		(c as MeshInstance3D).visible = false
+	for h in g.rig.hands:
+		h.visible = false
+	tick(13.0)
+	g.rig.camera.fov = 62
+	await shoot("icon", 2, 32)

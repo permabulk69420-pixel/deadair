@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3881p0l4wiv8"
-path="res://.godot/imported/sand_albedo.png-01f3cc3320507678b284523ed041acce.ctex"
+path.bptc="res://.godot/imported/sand_albedo.png-01f3cc3320507678b284523ed041acce.bptc.ctex"
+path.astc="res://.godot/imported/sand_albedo.png-01f3cc3320507678b284523ed041acce.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sand_albedo.png"
-dest_files=["res://.godot/imported/sand_albedo.png-01f3cc3320507678b284523ed041acce.ctex"]
+dest_files=["res://.godot/imported/sand_albedo.png-01f3cc3320507678b284523ed041acce.bptc.ctex", "res://.godot/imported/sand_albedo.png-01f3cc3320507678b284523ed041acce.astc.ctex"]
 
 [params]
 

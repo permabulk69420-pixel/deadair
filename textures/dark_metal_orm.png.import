@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bv2ch6u2k62t0"
-path="res://.godot/imported/dark_metal_orm.png-2c88818a568769f51d9ab8213a6c81f4.ctex"
+path.bptc="res://.godot/imported/dark_metal_orm.png-2c88818a568769f51d9ab8213a6c81f4.bptc.ctex"
+path.astc="res://.godot/imported/dark_metal_orm.png-2c88818a568769f51d9ab8213a6c81f4.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/dark_metal_orm.png"
-dest_files=["res://.godot/imported/dark_metal_orm.png-2c88818a568769f51d9ab8213a6c81f4.ctex"]
+dest_files=["res://.godot/imported/dark_metal_orm.png-2c88818a568769f51d9ab8213a6c81f4.bptc.ctex", "res://.godot/imported/dark_metal_orm.png-2c88818a568769f51d9ab8213a6c81f4.astc.ctex"]
 
 [params]
 

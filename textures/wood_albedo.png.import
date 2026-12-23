@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2b1e5decvf77"
-path="res://.godot/imported/wood_albedo.png-03285f392820dec3954aba7db7392810.ctex"
+path.bptc="res://.godot/imported/wood_albedo.png-03285f392820dec3954aba7db7392810.bptc.ctex"
+path.astc="res://.godot/imported/wood_albedo.png-03285f392820dec3954aba7db7392810.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/wood_albedo.png"
-dest_files=["res://.godot/imported/wood_albedo.png-03285f392820dec3954aba7db7392810.ctex"]
+dest_files=["res://.godot/imported/wood_albedo.png-03285f392820dec3954aba7db7392810.bptc.ctex", "res://.godot/imported/wood_albedo.png-03285f392820dec3954aba7db7392810.astc.ctex"]
 
 [params]
 

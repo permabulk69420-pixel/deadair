@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crl2trkmhfmpq"
-path="res://.godot/imported/sub_brass_albedo.png-2ec26dd41a6fbd3d7df82a183e3dbd5d.ctex"
+path.bptc="res://.godot/imported/sub_brass_albedo.png-2ec26dd41a6fbd3d7df82a183e3dbd5d.bptc.ctex"
+path.astc="res://.godot/imported/sub_brass_albedo.png-2ec26dd41a6fbd3d7df82a183e3dbd5d.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_brass_albedo.png"
-dest_files=["res://.godot/imported/sub_brass_albedo.png-2ec26dd41a6fbd3d7df82a183e3dbd5d.ctex"]
+dest_files=["res://.godot/imported/sub_brass_albedo.png-2ec26dd41a6fbd3d7df82a183e3dbd5d.bptc.ctex", "res://.godot/imported/sub_brass_albedo.png-2ec26dd41a6fbd3d7df82a183e3dbd5d.astc.ctex"]
 
 [params]
 

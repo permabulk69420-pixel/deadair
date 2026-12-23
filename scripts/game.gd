@@ -216,6 +216,7 @@ func _script() -> void:
 		{"id": "beacon", "enter": func() -> void:
 			radio.say("bones1")
 			radio.say("beacon2")
+			boat.goal = _at("beacon")
 			sound.event("WHALE", _at("beacon") + Vector3(0, 60, 40), 0.25, 1.0)
 			boat.items.append(thing("beacon")),
 			"until": func() -> bool: return facts.has("stow_beacon"), "nag": ["beacon2", "sample3"], "after": 30.0, "give_up": 180.0},

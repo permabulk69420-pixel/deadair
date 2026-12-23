@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3ohlq4jiv524"
-path="res://.godot/imported/rock_orm.png-d2bfa7b5b0f62aa0b39ca5041e91e243.ctex"
+path.bptc="res://.godot/imported/rock_orm.png-d2bfa7b5b0f62aa0b39ca5041e91e243.bptc.ctex"
+path.astc="res://.godot/imported/rock_orm.png-d2bfa7b5b0f62aa0b39ca5041e91e243.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/rock_orm.png"
-dest_files=["res://.godot/imported/rock_orm.png-d2bfa7b5b0f62aa0b39ca5041e91e243.ctex"]
+dest_files=["res://.godot/imported/rock_orm.png-d2bfa7b5b0f62aa0b39ca5041e91e243.bptc.ctex", "res://.godot/imported/rock_orm.png-d2bfa7b5b0f62aa0b39ca5041e91e243.astc.ctex"]
 
 [params]
 

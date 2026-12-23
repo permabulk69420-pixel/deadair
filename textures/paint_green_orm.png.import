@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bva7edppyyjnd"
-path="res://.godot/imported/paint_green_orm.png-bec2a86c3e45f8ad10759946f165b3eb.ctex"
+path.bptc="res://.godot/imported/paint_green_orm.png-bec2a86c3e45f8ad10759946f165b3eb.bptc.ctex"
+path.astc="res://.godot/imported/paint_green_orm.png-bec2a86c3e45f8ad10759946f165b3eb.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/paint_green_orm.png"
-dest_files=["res://.godot/imported/paint_green_orm.png-bec2a86c3e45f8ad10759946f165b3eb.ctex"]
+dest_files=["res://.godot/imported/paint_green_orm.png-bec2a86c3e45f8ad10759946f165b3eb.bptc.ctex", "res://.godot/imported/paint_green_orm.png-bec2a86c3e45f8ad10759946f165b3eb.astc.ctex"]
 
 [params]
 

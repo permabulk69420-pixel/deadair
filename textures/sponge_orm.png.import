@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://x4d40dnyn4f4"
-path="res://.godot/imported/sponge_orm.png-7327a75dcfeae89b618ddec6f3501920.ctex"
+path.bptc="res://.godot/imported/sponge_orm.png-7327a75dcfeae89b618ddec6f3501920.bptc.ctex"
+path.astc="res://.godot/imported/sponge_orm.png-7327a75dcfeae89b618ddec6f3501920.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sponge_orm.png"
-dest_files=["res://.godot/imported/sponge_orm.png-7327a75dcfeae89b618ddec6f3501920.ctex"]
+dest_files=["res://.godot/imported/sponge_orm.png-7327a75dcfeae89b618ddec6f3501920.bptc.ctex", "res://.godot/imported/sponge_orm.png-7327a75dcfeae89b618ddec6f3501920.astc.ctex"]
 
 [params]
 

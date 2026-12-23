@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d182cd8v3ph7h"
-path="res://.godot/imported/sub_pad_orm.png-e22016b90fbd37414c6f4adebc9f2a70.ctex"
+path.bptc="res://.godot/imported/sub_pad_orm.png-e22016b90fbd37414c6f4adebc9f2a70.bptc.ctex"
+path.astc="res://.godot/imported/sub_pad_orm.png-e22016b90fbd37414c6f4adebc9f2a70.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_pad_orm.png"
-dest_files=["res://.godot/imported/sub_pad_orm.png-e22016b90fbd37414c6f4adebc9f2a70.ctex"]
+dest_files=["res://.godot/imported/sub_pad_orm.png-e22016b90fbd37414c6f4adebc9f2a70.bptc.ctex", "res://.godot/imported/sub_pad_orm.png-e22016b90fbd37414c6f4adebc9f2a70.astc.ctex"]
 
 [params]
 

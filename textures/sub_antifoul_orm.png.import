@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm65r4i4wbrbo"
-path="res://.godot/imported/sub_antifoul_orm.png-b73d63c76c397f821063f8bcb5ef78dc.ctex"
+path.bptc="res://.godot/imported/sub_antifoul_orm.png-b73d63c76c397f821063f8bcb5ef78dc.bptc.ctex"
+path.astc="res://.godot/imported/sub_antifoul_orm.png-b73d63c76c397f821063f8bcb5ef78dc.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_antifoul_orm.png"
-dest_files=["res://.godot/imported/sub_antifoul_orm.png-b73d63c76c397f821063f8bcb5ef78dc.ctex"]
+dest_files=["res://.godot/imported/sub_antifoul_orm.png-b73d63c76c397f821063f8bcb5ef78dc.bptc.ctex", "res://.godot/imported/sub_antifoul_orm.png-b73d63c76c397f821063f8bcb5ef78dc.astc.ctex"]
 
 [params]
 

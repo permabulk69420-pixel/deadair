@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://03kmul7wjeti"
-path="res://.godot/imported/sponge_normal.png-4ae9aafb4b83dea54cd5348d5b0922bb.ctex"
+path.bptc="res://.godot/imported/sponge_normal.png-4ae9aafb4b83dea54cd5348d5b0922bb.bptc.ctex"
+path.astc="res://.godot/imported/sponge_normal.png-4ae9aafb4b83dea54cd5348d5b0922bb.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sponge_normal.png"
-dest_files=["res://.godot/imported/sponge_normal.png-4ae9aafb4b83dea54cd5348d5b0922bb.ctex"]
+dest_files=["res://.godot/imported/sponge_normal.png-4ae9aafb4b83dea54cd5348d5b0922bb.bptc.ctex", "res://.godot/imported/sponge_normal.png-4ae9aafb4b83dea54cd5348d5b0922bb.astc.ctex"]
 
 [params]
 

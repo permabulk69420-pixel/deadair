@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgbfr0qheg0a4"
-path="res://.godot/imported/sub_antifoul_albedo.png-3d6c96a79631b008d4c8b8b859a7e42e.ctex"
+path.bptc="res://.godot/imported/sub_antifoul_albedo.png-3d6c96a79631b008d4c8b8b859a7e42e.bptc.ctex"
+path.astc="res://.godot/imported/sub_antifoul_albedo.png-3d6c96a79631b008d4c8b8b859a7e42e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_antifoul_albedo.png"
-dest_files=["res://.godot/imported/sub_antifoul_albedo.png-3d6c96a79631b008d4c8b8b859a7e42e.ctex"]
+dest_files=["res://.godot/imported/sub_antifoul_albedo.png-3d6c96a79631b008d4c8b8b859a7e42e.bptc.ctex", "res://.godot/imported/sub_antifoul_albedo.png-3d6c96a79631b008d4c8b8b859a7e42e.astc.ctex"]
 
 [params]
 

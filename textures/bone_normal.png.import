@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://derqobf4vpahd"
-path="res://.godot/imported/bone_normal.png-767d148009f80754c802bf41565f7b33.ctex"
+path.bptc="res://.godot/imported/bone_normal.png-767d148009f80754c802bf41565f7b33.bptc.ctex"
+path.astc="res://.godot/imported/bone_normal.png-767d148009f80754c802bf41565f7b33.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/bone_normal.png"
-dest_files=["res://.godot/imported/bone_normal.png-767d148009f80754c802bf41565f7b33.ctex"]
+dest_files=["res://.godot/imported/bone_normal.png-767d148009f80754c802bf41565f7b33.bptc.ctex", "res://.godot/imported/bone_normal.png-767d148009f80754c802bf41565f7b33.astc.ctex"]
 
 [params]
 

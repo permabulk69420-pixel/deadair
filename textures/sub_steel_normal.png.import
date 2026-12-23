@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7elmwlfx0irp"
-path="res://.godot/imported/sub_steel_normal.png-ac9a5534b4a83f7ce5fa1e29cc8ac4d3.ctex"
+path.bptc="res://.godot/imported/sub_steel_normal.png-ac9a5534b4a83f7ce5fa1e29cc8ac4d3.bptc.ctex"
+path.astc="res://.godot/imported/sub_steel_normal.png-ac9a5534b4a83f7ce5fa1e29cc8ac4d3.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_steel_normal.png"
-dest_files=["res://.godot/imported/sub_steel_normal.png-ac9a5534b4a83f7ce5fa1e29cc8ac4d3.ctex"]
+dest_files=["res://.godot/imported/sub_steel_normal.png-ac9a5534b4a83f7ce5fa1e29cc8ac4d3.bptc.ctex", "res://.godot/imported/sub_steel_normal.png-ac9a5534b4a83f7ce5fa1e29cc8ac4d3.astc.ctex"]
 
 [params]
 

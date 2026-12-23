@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcqtuhpih38on"
-path="res://.godot/imported/paint_yellow_normal.png-9fb23b8b69af5a477a2ab7b11ed00ab0.ctex"
+path.bptc="res://.godot/imported/paint_yellow_normal.png-9fb23b8b69af5a477a2ab7b11ed00ab0.bptc.ctex"
+path.astc="res://.godot/imported/paint_yellow_normal.png-9fb23b8b69af5a477a2ab7b11ed00ab0.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/paint_yellow_normal.png"
-dest_files=["res://.godot/imported/paint_yellow_normal.png-9fb23b8b69af5a477a2ab7b11ed00ab0.ctex"]
+dest_files=["res://.godot/imported/paint_yellow_normal.png-9fb23b8b69af5a477a2ab7b11ed00ab0.bptc.ctex", "res://.godot/imported/paint_yellow_normal.png-9fb23b8b69af5a477a2ab7b11ed00ab0.astc.ctex"]
 
 [params]
 

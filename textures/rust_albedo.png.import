@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://jwnlofvjstfi"
-path="res://.godot/imported/rust_albedo.png-425ec5dc7008d69328bbdb9262f6bb58.ctex"
+path.bptc="res://.godot/imported/rust_albedo.png-425ec5dc7008d69328bbdb9262f6bb58.bptc.ctex"
+path.astc="res://.godot/imported/rust_albedo.png-425ec5dc7008d69328bbdb9262f6bb58.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/rust_albedo.png"
-dest_files=["res://.godot/imported/rust_albedo.png-425ec5dc7008d69328bbdb9262f6bb58.ctex"]
+dest_files=["res://.godot/imported/rust_albedo.png-425ec5dc7008d69328bbdb9262f6bb58.bptc.ctex", "res://.godot/imported/rust_albedo.png-425ec5dc7008d69328bbdb9262f6bb58.astc.ctex"]
 
 [params]
 

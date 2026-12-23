@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mgc6h8bsoghj"
-path="res://.godot/imported/hull_red_orm.png-6e355bd8f280371edca1589d148b2a59.ctex"
+path.bptc="res://.godot/imported/hull_red_orm.png-6e355bd8f280371edca1589d148b2a59.bptc.ctex"
+path.astc="res://.godot/imported/hull_red_orm.png-6e355bd8f280371edca1589d148b2a59.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/hull_red_orm.png"
-dest_files=["res://.godot/imported/hull_red_orm.png-6e355bd8f280371edca1589d148b2a59.ctex"]
+dest_files=["res://.godot/imported/hull_red_orm.png-6e355bd8f280371edca1589d148b2a59.bptc.ctex", "res://.godot/imported/hull_red_orm.png-6e355bd8f280371edca1589d148b2a59.astc.ctex"]
 
 [params]
 

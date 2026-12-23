@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi80iwb1a1vhk"
-path="res://.godot/imported/plant_albedo.png-089414820e530728a6785c1a5377330e.ctex"
+path.bptc="res://.godot/imported/plant_albedo.png-089414820e530728a6785c1a5377330e.bptc.ctex"
+path.astc="res://.godot/imported/plant_albedo.png-089414820e530728a6785c1a5377330e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/plant_albedo.png"
-dest_files=["res://.godot/imported/plant_albedo.png-089414820e530728a6785c1a5377330e.ctex"]
+dest_files=["res://.godot/imported/plant_albedo.png-089414820e530728a6785c1a5377330e.bptc.ctex", "res://.godot/imported/plant_albedo.png-089414820e530728a6785c1a5377330e.astc.ctex"]
 
 [params]
 

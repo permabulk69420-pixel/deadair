@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i6nh8s5bbl2y"
-path="res://.godot/imported/sponge_albedo.png-3529a89b4f343b8ca51a2ad28d26fc9e.ctex"
+path.bptc="res://.godot/imported/sponge_albedo.png-3529a89b4f343b8ca51a2ad28d26fc9e.bptc.ctex"
+path.astc="res://.godot/imported/sponge_albedo.png-3529a89b4f343b8ca51a2ad28d26fc9e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sponge_albedo.png"
-dest_files=["res://.godot/imported/sponge_albedo.png-3529a89b4f343b8ca51a2ad28d26fc9e.ctex"]
+dest_files=["res://.godot/imported/sponge_albedo.png-3529a89b4f343b8ca51a2ad28d26fc9e.bptc.ctex", "res://.godot/imported/sponge_albedo.png-3529a89b4f343b8ca51a2ad28d26fc9e.astc.ctex"]
 
 [params]
 

@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdyykfjtw0o0g"
-path="res://.godot/imported/sub_rubber_albedo.png-d456446724a4bc5b7dbbb1d3a8127c33.ctex"
+path.bptc="res://.godot/imported/sub_rubber_albedo.png-d456446724a4bc5b7dbbb1d3a8127c33.bptc.ctex"
+path.astc="res://.godot/imported/sub_rubber_albedo.png-d456446724a4bc5b7dbbb1d3a8127c33.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_rubber_albedo.png"
-dest_files=["res://.godot/imported/sub_rubber_albedo.png-d456446724a4bc5b7dbbb1d3a8127c33.ctex"]
+dest_files=["res://.godot/imported/sub_rubber_albedo.png-d456446724a4bc5b7dbbb1d3a8127c33.bptc.ctex", "res://.godot/imported/sub_rubber_albedo.png-d456446724a4bc5b7dbbb1d3a8127c33.astc.ctex"]
 
 [params]
 

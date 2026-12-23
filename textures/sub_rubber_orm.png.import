@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi2rch4qh012p"
-path="res://.godot/imported/sub_rubber_orm.png-3589ac25319c312da29665fb6d0bac91.ctex"
+path.bptc="res://.godot/imported/sub_rubber_orm.png-3589ac25319c312da29665fb6d0bac91.bptc.ctex"
+path.astc="res://.godot/imported/sub_rubber_orm.png-3589ac25319c312da29665fb6d0bac91.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/sub_rubber_orm.png"
-dest_files=["res://.godot/imported/sub_rubber_orm.png-3589ac25319c312da29665fb6d0bac91.ctex"]
+dest_files=["res://.godot/imported/sub_rubber_orm.png-3589ac25319c312da29665fb6d0bac91.bptc.ctex", "res://.godot/imported/sub_rubber_orm.png-3589ac25319c312da29665fb6d0bac91.astc.ctex"]
 
 [params]
 

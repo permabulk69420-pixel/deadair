@@ -387,6 +387,7 @@ func _turn(n: String, deg: float) -> void:
 
 
 func _gauges(dt: float) -> void:
+	air = maxf(30.0, air - dt * 0.035)          # about half gone after twenty-five minutes; it never runs out
 	_needle_d = lerpf(_needle_d, depth(), 1.0 - exp(-dt * 4.0))
 	_turn("mv_needle_depth", 270.0 * clampf(_needle_d / 400.0, 0.0, 1.0))
 	_turn("mv_needle_air", 270.0 * clampf(air / 100.0, 0.0, 1.0))

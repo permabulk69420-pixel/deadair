@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ro4qidftt6lp"
-path="res://.godot/imported/coral_albedo.png-d147f5faa64fee20442f5d0474dd58cf.ctex"
+path.bptc="res://.godot/imported/coral_albedo.png-d147f5faa64fee20442f5d0474dd58cf.bptc.ctex"
+path.astc="res://.godot/imported/coral_albedo.png-d147f5faa64fee20442f5d0474dd58cf.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/coral_albedo.png"
-dest_files=["res://.godot/imported/coral_albedo.png-d147f5faa64fee20442f5d0474dd58cf.ctex"]
+dest_files=["res://.godot/imported/coral_albedo.png-d147f5faa64fee20442f5d0474dd58cf.bptc.ctex", "res://.godot/imported/coral_albedo.png-d147f5faa64fee20442f5d0474dd58cf.astc.ctex"]
 
 [params]
 
