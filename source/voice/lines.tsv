@@ -1,0 +1,54 @@
+id	style	text
+radio1	calm	Morning. Marlow here, up on the ship. How's the view?
+drive1	calm	Left hand first. Take hold of the handle, and push it where you want to go.
+drive1b	calm	The handle by your left hand. Grab it, and push forward.
+drive2	calm	Lovely. Up and down work the same way. Lift it, and you'll rise.
+buoy1	calm	See the yellow lights? Follow those. They'll take you down to the edge.
+buoy1b	calm	Look for a yellow light, and head for it.
+shallows1	calm	Take your time through here. It's the only pretty part.
+sample1	calm	While you're there, I could use one of those glowing urchins. Right hand works the claw.
+sample1b	calm	Take the handle by your right hand. The arm outside does whatever you do.
+sample2	calm	Just touch it with the claw. It'll hold on by itself.
+sample3	calm	Now bring it back over the basket, and let go.
+sample_ok	calm	Perfect. That's lunch money.
+whale1	calm	Oh. Look up. Quick, look up.
+whale2	calm	Never gets old, does it?
+edge1	calm	That's the edge. It drops about eighty metres from here. Straight over, and down.
+lights1	calm	It'll get dark fast. There's a pull above your head for the lights.
+lights1b	calm	Above your head. Reach up, and pull.
+job1	calm	You're looking for the Halcyon. Went down in March, all hands. We want her recorder. It's an orange box.
+ping1	calm	Can't see a thing? Hit the big knob in the middle. Sonar'll show you what's there.
+wreck1	calm	There she is.
+wreck2	calm	The recorder should be in the back half, near the top. Mind the edges.
+recorder1	calm	That's it. That's the one. Get it in the basket.
+recorder_ok	calm	Good work. Before you come up, have a look at the hull for me. They said she hit something.
+hole1	calm	That's not right. That hole goes the wrong way. Something came up through her.
+piece1	calm	What's that? Down in the hole. The black thing. Can you reach it?
+piece2	calm	That isn't part of the ship.
+dead1	broken	Your lights just went. Can you hear me? Don't
+back1	odd	There you are.
+back2	odd	Stay still. Leave the lights off. It's looking for what you've got.
+hide1	odd	Not yet.
+go1	odd	Now. Go. Follow the yellow lights home.
+home1	calm	There you are! You've been off the air for nine minutes. I couldn't reach you at all.
+home2	calm	What do you mean, I told you to stay still?
+nag_look	calm	Have a look around. No rush.
+nag_far	calm	You're drifting off a bit. The lights are behind you.
+bump1	calm	Careful. That's the only glass you've got.
+air_low	calm	Air's getting low. Start thinking about home.
+sample_more	calm	Two more of those, if you don't mind.
+beacon1	calm	Small detour first. I lost a beacon down there, by the old whale bones. Fetch it, and I'll buy you a beer.
+bones1	calm	Look at the size of her. She'll feed this whole patch for fifty years.
+beacon2	calm	There, it's blinking. Grab it with the claw.
+beacon_ok	calm	Got it. I owe you a beer.
+wreckway1	calm	Right. The Halcyon. Keep the bones behind you, and follow the sonar.
+find_manta	calm	Mantas. Keep still, and they'll come and have a look at you.
+find_turtle	calm	Hello, old girl. She's been here longer than I have.
+find_jelly	calm	Jellies. Go right through the middle of them. They can't hurt you in there.
+find_deepjelly	calm	Those red ones light up when they're frightened. Same as us, I suppose.
+find_squid	calm	Squid. Nosy things. They'll follow you for a bit.
+find_arch	calm	Through the arch, if you're feeling brave.
+hover1	calm	You can let go of everything, you know. She'll just hang there.
+squeeze1	calm	Squeeze to hold on. Let go, and she'll stop by herself.
+turn1	calm	Push it sideways, and you'll turn.
+mark1	calm	The bright mark on it is where you're headed.
