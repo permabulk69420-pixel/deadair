@@ -7,7 +7,7 @@ const PROP := preload("res://shaders/prop.gdshader")
 
 ## metallic, wear, roughness multiplier, relief
 const SURFACES := {
-	"paint": [0.0, 0.9, 1.0, 1.0],
+	"paint": [0.0, 0.8, 1.05, 0.5],
 	"steel": [0.75, 0.6, 0.9, 1.0],
 	"dark": [0.0, 0.55, 0.9, 1.0],
 	"floor": [0.55, 0.7, 0.9, 1.0],
@@ -45,7 +45,7 @@ static func material(surface: String, lit: bool, meta: Dictionary) -> ShaderMate
 	if lit:
 		if ResourceLoader.exists("res://textures/lightmap.png"):
 			m.set_shader_parameter(&"lightmap", load("res://textures/lightmap.png"))
-		m.set_shader_parameter(&"lm_scale", float(meta.get("lightmap_scale", 1.0)))
+		m.set_shader_parameter(&"lm_scale", float((meta.get("lightmap", {}) as Dictionary).get("scale", 2.0)))
 		if surface == "decal":
 			m.set_shader_parameter(&"cutout", 0.5)
 			m.set_shader_parameter(&"self_lit", 0.03)

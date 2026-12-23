@@ -46,7 +46,7 @@ void fragment() {
 	vec3 n = normalize(T * inv * nxy.x - B * inv * nxy.y + gn * nz);
 
 	vec3 orm = texture(orm_tex, UV).rgb;
-	float grime = mix(0.45, 1.0, COLOR.r);
+	float grime = mix(0.82, 1.0, COLOR.r);   // the baked light already knows about corners
 	float edge = clamp(COLOR.g * wear * (0.4 + 1.4 * orm.g), 0.0, 1.0);
 	vec3 base = mix(a.rgb * tint, wear_col, edge) * grime;
 	float rough = clamp(orm.g * rough_mul * mix(1.0, 0.75, edge), 0.12, 1.0);

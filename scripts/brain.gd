@@ -923,8 +923,13 @@ func is_solid() -> bool:
 	return mode == Mode.PERFORM and bool(_step.get("solid", false))
 
 
+## It remembers you from before, even from a night you walked out on.
+func knows_you() -> bool:
+	return not memory.is_empty() and your_name != null and (night > 1 or trust > 0.15)
+
+
 func new_night() -> void:
-	aware = night > 1 and not memory.is_empty()
+	aware = knows_you()
 	exchanges = 0
 	tonight.clear()
 	counts.clear()

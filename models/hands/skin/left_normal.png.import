@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://soxf2y0dudg2"
-path.s3tc="res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.s3tc.ctex"
-path.etc2="res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.etc2.ctex"
+path.bptc="res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.bptc.ctex"
+path.astc="res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://models/hands/skin/left_normal.png"
-dest_files=["res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.s3tc.ctex", "res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.etc2.ctex"]
+dest_files=["res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.bptc.ctex", "res://.godot/imported/left_normal.png-a92ce1df45b8dba153af579b2e53c8a1.astc.ctex"]
 
 [params]
 

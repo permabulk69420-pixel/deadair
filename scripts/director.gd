@@ -24,6 +24,7 @@ var touched := false
 var rescued := false
 var blackouts := 0
 var paused := false
+var started := false
 var speed := 1.0            ## tests run the night faster
 
 var _end_t := 0.0
@@ -68,6 +69,7 @@ func _pause(on: bool) -> void:
 
 
 func begin() -> void:
+	started = true
 	phase = ARRIVING
 	t = 0.0
 	met = -1.0
@@ -88,7 +90,7 @@ func begin() -> void:
 
 
 func _process(delta: float) -> void:
-	if paused:
+	if paused or not started:
 		return
 	step(minf(delta, 0.05) * speed)
 
@@ -123,7 +125,7 @@ func step(dt: float) -> void:
 # --- the shift -------------------------------------------------------------------
 
 func _shift(dt: float) -> void:
-	if brain.night > 1 and t >= 6.0 and t - dt < 6.0 and brain.mode == CreatureBrain.Mode.IDLE:
+	if brain.knows_you() and t >= 6.0 and t - dt < 6.0 and brain.mode == CreatureBrain.Mode.IDLE:
 		brain.greet()
 	if met < 0.0 and brain.aware and brain.exchanges > 0:
 		met = t

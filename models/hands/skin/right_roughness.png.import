@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bst7e852b31tn"
-path.s3tc="res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.s3tc.ctex"
-path.etc2="res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.etc2.ctex"
+path.bptc="res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.bptc.ctex"
+path.astc="res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://models/hands/skin/right_roughness.png"
-dest_files=["res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.s3tc.ctex", "res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.etc2.ctex"]
+dest_files=["res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.bptc.ctex", "res://.godot/imported/right_roughness.png-6668c7a12418835b7932432953fb4ce7.astc.ctex"]
 
 [params]
 

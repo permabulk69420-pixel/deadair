@@ -1,0 +1,738 @@
+{
+ "units": "Godot metres, Y up, -Z front; axes given in station (world) space",
+ "movables": {
+  "mv_voice_handle": {
+   "position": [
+    0.23286,
+    1.0,
+    -0.6393
+   ],
+   "x_axis": [
+    0.98769,
+    0.0,
+    -0.15643
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.15643,
+    0.0,
+    0.98769
+   ],
+   "rest_p": 0.0,
+   "travel_m": 0.42,
+   "axis": "local +Y (up)",
+   "note": "p = 0..1 -> rest + p*0.42 m",
+   "triangles": 2128
+  },
+  "mv_pen_player": {
+   "position": [
+    0.17683,
+    1.0,
+    -0.77571
+   ],
+   "x_axis": [
+    0.98769,
+    0.0,
+    -0.15643
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.15643,
+    0.0,
+    0.98769
+   ],
+   "rest_p": 0.0,
+   "travel_m": 0.42,
+   "axis": "local +Y",
+   "triangles": 380
+  },
+  "mv_pen_creature": {
+   "position": [
+    0.17683,
+    1.0,
+    -0.77571
+   ],
+   "x_axis": [
+    0.98769,
+    0.0,
+    -0.15643
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.15643,
+    0.0,
+    0.98769
+   ],
+   "rest_p": 0.0,
+   "travel_m": 0.42,
+   "axis": "local +Y",
+   "triangles": 380
+  },
+  "mv_tone_handle": {
+   "position": [
+    -0.40634,
+    1.042,
+    -0.52009
+   ],
+   "x_axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "y_axis": [
+    0.78801,
+    0.0,
+    -0.61566
+   ],
+   "z_axis": [
+    0.61566,
+    0.0,
+    0.78801
+   ],
+   "rest_t": 0.5,
+   "travel_m": 0.18,
+   "axis": "local +Y = player right = toward \"rough\"",
+   "note": "t=0 clean .. 1 rough -> rest + (t-0.5)*0.18",
+   "triangles": 478
+  },
+  "mv_dish_wheel": {
+   "position": [
+    -0.58966,
+    1.02,
+    -0.19159
+   ],
+   "x_axis": [
+    0.30902,
+    0.0,
+    -0.95106
+   ],
+   "y_axis": [
+    0.77906,
+    0.57358,
+    0.25313
+   ],
+   "z_axis": [
+    0.5455,
+    -0.81915,
+    0.17724
+   ],
+   "axis": "local +Y = out of the wheel toward the player (tilted up 35 deg)",
+   "rim_radius_m": 0.14,
+   "triangles": 3880
+  },
+  "mv_headphones": {
+   "position": [
+    -0.51423,
+    1.52,
+    -0.61284
+   ],
+   "x_axis": [
+    0.76604,
+    0.0,
+    -0.64279
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.64279,
+    0.0,
+    0.76604
+   ],
+   "axes": "+X right ear, +Y up, wearer faces -Z",
+   "ear_half_spacing_m": 0.085,
+   "triangles": 6500
+  },
+  "mv_needle_range": {
+   "position": [
+    -0.22777,
+    1.66,
+    -0.91353
+   ],
+   "x_axis": [
+    0.9703,
+    0.0,
+    -0.24192
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.24192,
+    0.0,
+    0.9703
+   ],
+   "triangles": 172
+  },
+  "mv_needle_battery": {
+   "position": [
+    0.82885,
+    1.45,
+    -0.26931
+   ],
+   "x_axis": [
+    0.30902,
+    0.0,
+    0.95106
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    -0.95106,
+    0.0,
+    0.30902
+   ],
+   "triangles": 172
+  },
+  "mv_clock_hour": {
+   "position": [
+    0.69824,
+    1.72,
+    -0.77547
+   ],
+   "x_axis": [
+    0.74314,
+    0.0,
+    0.66913
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    -0.66913,
+    0.0,
+    0.74314
+   ],
+   "triangles": 172
+  },
+  "mv_clock_minute": {
+   "position": [
+    0.6959,
+    1.72,
+    -0.77287
+   ],
+   "x_axis": [
+    0.74314,
+    0.0,
+    0.66913
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    -0.66913,
+    0.0,
+    0.74314
+   ],
+   "triangles": 172
+  },
+  "mv_crank": {
+   "position": [
+    0.6277,
+    1.08,
+    -0.20395
+   ],
+   "x_axis": [
+    0.30902,
+    0.0,
+    0.95106
+   ],
+   "y_axis": [
+    -0.95106,
+    0.0,
+    0.30902
+   ],
+   "z_axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "axis": "local +Y = toward the player (horizontal)",
+   "arm_radius_m": 0.13,
+   "rest": "arm hanging straight down (local +Z is down)",
+   "triangles": 472,
+   "arm_points": "node local +Z (world down) at rest"
+  },
+  "mv_crank_grip": {
+   "position": [
+    0.6277,
+    0.95,
+    -0.20395
+   ],
+   "x_axis": [
+    0.30902,
+    0.0,
+    0.95106
+   ],
+   "y_axis": [
+    -0.95106,
+    0.0,
+    0.30902
+   ],
+   "z_axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "axis": "local +Y",
+   "parent": "mv_crank",
+   "grip_from_m": [
+    0.014,
+    0.108
+   ],
+   "triangles": 744
+  },
+  "mv_valve_a": {
+   "position": [
+    0.55154,
+    1.25,
+    0.55154
+   ],
+   "x_axis": [
+    -0.70711,
+    0.0,
+    0.70711
+   ],
+   "y_axis": [
+    -0.70711,
+    0.0,
+    -0.70711
+   ],
+   "z_axis": [
+    -0.0,
+    -1.0,
+    -0.0
+   ],
+   "axis": "local +Y = toward the player (horizontal)",
+   "rim_radius_m": 0.094,
+   "triangles": 2052
+  },
+  "mv_valve_b": {
+   "position": [
+    -0.55154,
+    1.05,
+    0.55154
+   ],
+   "x_axis": [
+    -0.70711,
+    0.0,
+    -0.70711
+   ],
+   "y_axis": [
+    0.70711,
+    0.0,
+    -0.70711
+   ],
+   "z_axis": [
+    0.0,
+    -1.0,
+    -0.0
+   ],
+   "axis": "local +Y = toward the player (horizontal)",
+   "rim_radius_m": 0.094,
+   "triangles": 2052
+  },
+  "mv_pump": {
+   "position": [
+    0.0,
+    1.0,
+    1.05
+   ],
+   "x_axis": [
+    -0.0,
+    -1.0,
+    0.0
+   ],
+   "y_axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "z_axis": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "axis": "local +Y = player's right (horizontal); positive rotation lowers the grip",
+   "grip_distance_m": 0.35,
+   "stroke_deg": [
+    -30,
+    30
+   ],
+   "rest": "horizontal (mid stroke)",
+   "triangles": 2760
+  },
+  "mv_lamp": {
+   "position": [
+    0.225,
+    2.36254,
+    0.38971
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "hook": [
+    0.225,
+    2.3625,
+    0.3897
+   ],
+   "bulb_below_hook_m": 0.2425,
+   "triangles": 3472
+  }
+ },
+ "screens": {
+  "scr_paper": {
+   "position": [
+    -0.11576,
+    1.21,
+    -0.73089
+   ],
+   "x_axis": [
+    0.98769,
+    0.0,
+    -0.15643
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.15643,
+    0.0,
+    0.98769
+   ],
+   "uv": "u left->right, v (UV.y) 0 at the BOTTOM edge -> 1 at the top"
+  },
+  "scr_scope": {
+   "position": [
+    -0.77987,
+    1.42,
+    -0.25339
+   ],
+   "x_axis": [
+    0.30902,
+    0.0,
+    -0.95106
+   ],
+   "y_axis": [
+    -0.16515,
+    0.98481,
+    -0.05366
+   ],
+   "z_axis": [
+    0.93661,
+    0.17365,
+    0.30432
+   ],
+   "uv": "u left->right, v (UV.y) 0 at the BOTTOM edge -> 1 at the top"
+  }
+ },
+ "points": {
+  "pt_hook": {
+   "position": [
+    -0.51423,
+    1.648,
+    -0.61284
+   ],
+   "x_axis": [
+    0.76604,
+    0.0,
+    -0.64279
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.64279,
+    0.0,
+    0.76604
+   ]
+  },
+  "pt_speaker": {
+   "position": [
+    0.19752,
+    1.68,
+    -0.92924
+   ],
+   "x_axis": [
+    0.97815,
+    0.0,
+    0.20791
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    -0.20791,
+    0.0,
+    0.97815
+   ]
+  },
+  "pt_leak_a": {
+   "position": [
+    0.89753,
+    1.63955,
+    0.44179
+   ],
+   "x_axis": [
+    -0.224,
+    0.97459,
+    0.0
+   ],
+   "y_axis": [
+    -0.60059,
+    -0.13804,
+    -0.78755
+   ],
+   "z_axis": [
+    -0.76754,
+    -0.17641,
+    0.61625
+   ]
+  },
+  "pt_leak_b": {
+   "position": [
+    -0.89753,
+    1.43955,
+    0.44179
+   ],
+   "x_axis": [
+    -0.224,
+    -0.97459,
+    0.0
+   ],
+   "y_axis": [
+    0.60059,
+    -0.13804,
+    -0.78755
+   ],
+   "z_axis": [
+    0.76754,
+    -0.17641,
+    0.61625
+   ]
+  },
+  "pt_emergency": {
+   "position": [
+    1.07874,
+    1.96601,
+    0.19021
+   ],
+   "x_axis": [
+    -0.17365,
+    0.0,
+    0.98481
+   ],
+   "y_axis": [
+    -0.30432,
+    0.95106,
+    -0.05366
+   ],
+   "z_axis": [
+    -0.93661,
+    -0.30902,
+    -0.16515
+   ]
+  },
+  "pt_lamp_bulb": {
+   "position": [
+    0.225,
+    2.12,
+    0.38971
+   ],
+   "x_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "y_axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "z_axis": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ },
+ "needle": {
+  "convention": "node local +Y points at 12 o'clock at rotation 0; rotate about local +Z. degrees are CLOCKWISE as the player sees it, so Godot: rotate_object_local(Vector3.BACK, deg_to_rad(-deg))",
+  "range": {
+   "formula": "deg = -135 + 270*sqrt(metres/400)",
+   "values_m": {
+    "0": -135.0,
+    "25": -67.5,
+    "50": -39.54,
+    "100": 0.0,
+    "150": 30.34,
+    "200": 55.92,
+    "300": 98.83,
+    "400": 135.0
+   }
+  },
+  "battery": {
+   "formula": "deg = -120 + 2.4*percent",
+   "values": {
+    "0": -120.0,
+    "25": -60.0,
+    "50": 0.0,
+    "75": 60.0,
+    "100": 120.0
+   }
+  },
+  "clock": {
+   "hour": "deg = 30*(h % 12) + 0.5*min",
+   "minute": "deg = 6*min"
+  }
+ },
+ "scope": {
+  "glass_radius_m": 0.15,
+  "bulge_m": 0.022
+ },
+ "paper": {
+  "size_m": [
+   0.62,
+   0.42
+  ],
+  "p0_world_y": 1.0,
+  "p1_world_y": 1.42,
+  "pen_nib_origin": "node origin of mv_pen_*; position.y = rest_y + p*0.42"
+ },
+ "lightmap": {
+  "file": "textures/lightmap.png",
+  "uv": "UV2 (TEXCOORD_1)",
+  "scale": 2.0,
+  "encoding": "stored = sqrt(clamp(irradiance/scale)); irradiance = stored^2*scale; colour = albedo * irradiance * light_colour",
+  "channels": {
+   "r": "main lamp",
+   "g": "emergency lamp",
+   "b": "instrument glow (scope, chart lamp, gauge lamps)"
+  },
+  "bake_gain": {
+   "lamp": 1.0,
+   "emergency": 1.0,
+   "instruments": 1.0
+  },
+  "unwrap": {
+   "width": 2048,
+   "height": 2048,
+   "padding_px": 4,
+   "texels_per_m": 156.5,
+   "charts": 9297,
+   "slivers_collapsed": 3053,
+   "rect_fill": 0.618
+  }
+ },
+ "vertex_colour": {
+  "r": "ambient occlusion (1 = open, 0 = fully occluded)",
+  "g": "edge wear mask (1 = bare edge)",
+  "b": "random value per part (0..1)"
+ },
+ "materials": {
+  "order": [
+   "paint",
+   "steel",
+   "dark",
+   "floor",
+   "decal",
+   "brass",
+   "lens"
+  ],
+  "tiling_m": {
+   "paint": 1.0,
+   "steel": 0.5,
+   "dark": 0.4,
+   "floor": 0.6,
+   "brass": 0.4
+  },
+  "textures": "textures/<name>_{albedo,normal,orm}.png; UV0 is already divided by the tile size (use it directly, repeat on)",
+  "decal": "decal_* atlas, alpha-test (scissor 0.5); no repeat",
+  "lens": "samples the decal atlas; meant to be emissive (indicator, emergency and lamp glass)"
+ },
+ "triangles": {
+  "static_paint": 58740,
+  "static_steel": 65934,
+  "static_dark": 29098,
+  "static_floor": 8428,
+  "static_decal": 2474,
+  "static_brass": 14500,
+  "static_lens": 688,
+  "mv_voice_handle": 2128,
+  "mv_pen_player": 380,
+  "mv_pen_creature": 380,
+  "mv_tone_handle": 478,
+  "mv_dish_wheel": 3880,
+  "mv_headphones": 6500,
+  "mv_needle_range": 172,
+  "mv_needle_battery": 172,
+  "mv_clock_hour": 172,
+  "mv_clock_minute": 172,
+  "mv_crank": 472,
+  "mv_valve_a": 2052,
+  "mv_valve_b": 2052,
+  "mv_pump": 2760,
+  "mv_lamp": 3472,
+  "mv_crank_grip": 744,
+  "scr_paper": 2,
+  "scr_scope": 528
+ },
+ "text": {
+  "voice": "VOICE / HOLD + MOVE",
+  "tone": "TONE  clean <--> rough",
+  "labels": [
+   "DISH",
+   "DYNAMO",
+   "RANGE m",
+   "BATTERY",
+   "VALVE A",
+   "VALVE B",
+   "BILGE PUMP",
+   "HYDROPHONE"
+  ],
+  "hatch": "NO OUTSIDE",
+  "note": "It copies. / Don't teach it anything / you don't want to hear again. / -- M.",
+  "card": "LISTENING STATION 9 -- NIGHT WATCH: 1 Headphones on. / 2 Turn DISH until it is loud. / 3 Hold VOICE. Move it. Let go. / 4 Listen. / Keep the battery up. / Keep the water out."
+ }
+}

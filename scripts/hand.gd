@@ -330,7 +330,52 @@ func _load_glove() -> void:
 	model.rotation.z = PI * (0.5 if side == LEFT else -0.5)
 	var bind: Transform3D = model.transform * (_skeleton.get_parent() as Node3D).transform * _skeleton.transform
 	model.position = -(bind * _skeleton.get_bone_global_rest(_skeleton.find_bone(prefix + "grip")).origin)
-	_measure_tube(prefix, model.transform * (_skeleton.get_parent() as Node3D).transform * _skeleton.transform)
+	var to_glove := model.transform * (_skeleton.get_parent() as Node3D).transform * _skeleton.transform
+	_measure_tube(prefix, to_glove)
+	# The model's wrist is cut off near its origin, looking down -Z along the hand.
+	glove.add_child(_cuff(model.transform * Vector3(-0.002, 0.001, 0.004), model.transform.basis * Vector3(0, 0.16, 0.987),
+		model.transform.basis.x))
+
+
+## A ribbed jumper cuff over the end of the wrist.
+func _cuff(wrist: Vector3, back: Vector3, broad: Vector3) -> MeshInstance3D:
+	back = back.normalized()
+	var side_ := back.cross(broad).normalized()   # through the wrist
+	var up := side_.cross(back).normalized()      # across it
+	# along the arm: distance, radius multiplier
+	var rings := [[-0.012, 0.86], [-0.016, 1.0], [-0.010, 1.10], [0.004, 1.12], [0.018, 1.10], [0.030, 1.13],
+		[0.038, 1.22], [0.052, 1.30], [0.066, 1.26], [0.080, 1.36], [0.098, 1.33], [0.112, 1.42], [0.116, 1.36], [0.112, 0.0]]
+	var n := 40
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for r in rings.size():
+		for i in n + 1:
+			var a := TAU * float(i) / n
+			var rib := 0.0011 * cos(a * 20.0) * (1.0 if r < 6 else 0.35) * (1.0 if r < rings.size() - 1 else 0.0)
+			var fold := 0.0022 * sin(a * 2.0 + r * 1.7) * (0.0 if r < 6 or r == rings.size() - 1 else 1.0)
+			var k: float = rings[r][1]
+			var p := side_ * cos(a) * (0.0262 * k + rib + fold) + up * sin(a) * (0.0302 * k + rib + fold)
+			st.set_smooth_group(0 if r < rings.size() - 1 else 1)
+			st.set_color(Color(0.55 if r in [6, 8, 10] else 1.0, 0, 0, 1))
+			st.set_uv(Vector2(float(i) / n, float(rings[r][0]) * 8.0))
+			st.add_vertex(wrist + back * float(rings[r][0]) + p)
+	for r in rings.size() - 1:
+		for i in n:
+			var q := r * (n + 1) + i
+			for t in [q, q + 1, q + n + 1, q + 1, q + n + 2, q + n + 1]:
+				st.add_index(t)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "Cuff"
+	mi.mesh = st.commit()
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/prop.gdshader")
+	m.set_shader_parameter(&"tint", Vector3(0.12, 0.14, 0.19))
+	m.set_shader_parameter(&"wear", 0.0)
+	m.set_shader_parameter(&"normal_amt", 0.0)
+	mi.material_override = m
+	return mi
 
 
 ## The hole through the closed fist, from the skeleton in its Grip pose: the centre of each

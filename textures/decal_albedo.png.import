@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drpjs330fos68"
-path="res://.godot/imported/decal_albedo.png-b43575fd6af38958b83dace32d654b7e.ctex"
+path.bptc="res://.godot/imported/decal_albedo.png-b43575fd6af38958b83dace32d654b7e.bptc.ctex"
+path.astc="res://.godot/imported/decal_albedo.png-b43575fd6af38958b83dace32d654b7e.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/decal_albedo.png"
-dest_files=["res://.godot/imported/decal_albedo.png-b43575fd6af38958b83dace32d654b7e.ctex"]
+dest_files=["res://.godot/imported/decal_albedo.png-b43575fd6af38958b83dace32d654b7e.bptc.ctex", "res://.godot/imported/decal_albedo.png-b43575fd6af38958b83dace32d654b7e.astc.ctex"]
 
 [params]
 

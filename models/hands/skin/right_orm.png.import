@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dn0ryhwanahr2"
-path.s3tc="res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.s3tc.ctex"
-path.etc2="res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.etc2.ctex"
+path.bptc="res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.bptc.ctex"
+path.astc="res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://models/hands/skin/right_orm.png"
-dest_files=["res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.s3tc.ctex", "res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.etc2.ctex"]
+dest_files=["res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.bptc.ctex", "res://.godot/imported/right_orm.png-ad3cf2e3692c5c7fde8a29e9576ab48e.astc.ctex"]
 
 [params]
 

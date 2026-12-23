@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddesiralgq33a"
-path.s3tc="res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.s3tc.ctex"
-path.etc2="res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.etc2.ctex"
+path.bptc="res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.bptc.ctex"
+path.astc="res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://models/hands/skin/left_albedo.png"
-dest_files=["res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.s3tc.ctex", "res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.etc2.ctex"]
+dest_files=["res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.bptc.ctex", "res://.godot/imported/left_albedo.png-1da36e4f742b7cdaf36cf0fa9624013e.astc.ctex"]
 
 [params]
 

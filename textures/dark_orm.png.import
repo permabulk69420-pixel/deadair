@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dej4sj1tr1tqh"
-path="res://.godot/imported/dark_orm.png-5cd68eaa699a976e53f5c4cb6a93bfa2.ctex"
+path.bptc="res://.godot/imported/dark_orm.png-5cd68eaa699a976e53f5c4cb6a93bfa2.bptc.ctex"
+path.astc="res://.godot/imported/dark_orm.png-5cd68eaa699a976e53f5c4cb6a93bfa2.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/dark_orm.png"
-dest_files=["res://.godot/imported/dark_orm.png-5cd68eaa699a976e53f5c4cb6a93bfa2.ctex"]
+dest_files=["res://.godot/imported/dark_orm.png-5cd68eaa699a976e53f5c4cb6a93bfa2.bptc.ctex", "res://.godot/imported/dark_orm.png-5cd68eaa699a976e53f5c4cb6a93bfa2.astc.ctex"]
 
 [params]
 

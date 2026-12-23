@@ -77,6 +77,6 @@ void fragment() {
 	// fed under a roller at each side
 	float curl = smoothstep(0.0, 0.05, uv.x) * smoothstep(0.0, 0.012, 1.0 - uv.x);
 	float lit = 0.35 + 0.65 * smoothstep(1.15, 0.0, distance(uv, vec2(0.62, 1.02)));
-	vec3 light = glow_col * (0.10 + 0.95 * lit * backlight) + lamp_col * 0.045 + emerg_col * 0.03;
+	vec3 light = glow_col * backlight * (0.35 + 1.25 * lit) + lamp_col * 0.05 + emerg_col * 0.05;
 	ALBEDO = finish(paper * light * (0.35 + 0.65 * curl), FRAGCOORD.xy);
 }

@@ -37,7 +37,9 @@ void fragment() {
 	c += lamp_col * (pow(max(dot(R, l0), 0.0), 220.0) * 3.0 + pow(max(dot(R, l0), 0.0), 14.0) * 0.10);
 	c += emerg_col * (pow(max(dot(R, l1), 0.0), 160.0) * 2.0 + pow(max(dot(R, l1), 0.0), 10.0) * 0.10);
 	c += glow_col * (pow(max(dot(R, l2), 0.0), 60.0) * 0.6 + pow(max(dot(R, l2), 0.0), 8.0) * 0.08);
-	vec3 murk = vec3(0.020, 0.030, 0.024) * (lamp_col * 0.10 + emerg_col * 0.08 + glow_col * 0.05);
+	vec3 murk = vec3(0.020, 0.030, 0.024) * (lamp_col * 0.45 + emerg_col * 0.35 + glow_col * 0.20);
+	// the room, roughly, lying on the surface
+	murk += (vec3(0.055, 0.060, 0.045) * lamp_col + vec3(0.06, 0.004, 0.003) * emerg_col + vec3(0.02, 0.022, 0.016) * glow_col) * f * smoothstep(-0.1, 0.9, R.y);
 	ALBEDO = finish(murk + c * (0.25 + f * 2.0), FRAGCOORD.xy);
 	ALPHA = clamp(0.72 + f * 0.3, 0.0, 0.97) * fade;
 }

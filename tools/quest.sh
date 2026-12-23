@@ -9,7 +9,7 @@ mkdir -p build
 touch build/.gdignore
 godot --headless --xr-mode off --import
 for t in tests/test_*.gd; do
-    godot --headless --xr-mode off --path . -s "$t" -- --sim
+    godot --headless --xr-mode off --path . -s "$t" -- --sim --no-save
 done
 
 # Signing: a supplied keystore, else a development key kept between builds.

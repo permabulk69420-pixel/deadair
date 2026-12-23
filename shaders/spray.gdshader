@@ -9,7 +9,7 @@ void vertex() {
 void fragment() {
 	vec2 p = (UV - 0.5) * 2.0;
 	float d = 1.0 - smoothstep(0.1, 1.0, length(p));
-	vec3 l = lamp_col * 0.05 + emerg_col * 0.04 + glow_col * 0.03;
+	vec3 l = lamp_col * 0.55 + emerg_col * 0.35 + glow_col * 0.25;
 	ALBEDO = l * d * life;
 	ALPHA = d * life;
 }

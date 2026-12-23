@@ -203,7 +203,8 @@ func _rotary(mesh_name: String, mode: RotaryGrab.Mode, radius: float) -> RotaryG
 			d -= z * d.dot(z)
 			x = d.normalized()
 			r.radius = d.length()
-			r.grip_offset = (grip.global_position - m.global_position).dot(z)
+			r.grip_offset = 0.014
+			r.grip_length = 0.094
 	r.global_transform = Transform3D(Basis(x, z.cross(x), z), m.global_position)
 	_hang(m, spin)
 	return r
@@ -212,8 +213,9 @@ func _rotary(mesh_name: String, mode: RotaryGrab.Mode, radius: float) -> RotaryG
 func _controls() -> void:
 	# VOICE
 	var vy := at(20, 0.68, 1.0)
-	voice = _slider("mv_voice_handle", vy, Vector3.UP, Vector3(cos(deg_to_rad(20)), 0, sin(deg_to_rad(20))), VOICE_LEN)
-	voice.handle_a = Vector3(-0.045, 0, 0).rotated(Vector3.UP, deg_to_rad(-20))
+	var bar := part("mv_voice_handle").global_basis.x.normalized()
+	voice = _slider("mv_voice_handle", vy, Vector3.UP, bar, VOICE_LEN)
+	voice.handle_a = bar * -0.045
 	voice.handle_b = -voice.handle_a
 	voice.reach = 0.085
 	voice.weight_omega = 38.0
@@ -241,7 +243,7 @@ func _controls() -> void:
 	tone.end_stop.connect(func(_e: int, sp: float) -> void: sound.event("CLUNK", tone.handle_node.global_position, clampf(sp * 0.15, 0.05, 0.5)))
 
 	# DISH
-	dish = _rotary("mv_dish_wheel", RotaryGrab.Mode.WHEEL, 0.128)
+	dish = _rotary("mv_dish_wheel", RotaryGrab.Mode.WHEEL, 0.135)
 	dish.detent_degrees = 15.0
 	dish.friction = 1.6
 	dish.reach = 0.06
@@ -250,7 +252,6 @@ func _controls() -> void:
 
 	# DYNAMO
 	crank = _rotary("mv_crank", RotaryGrab.Mode.CRANK, 0.13)
-	crank.grip_length = 0.09
 	crank.friction = 0.9
 	crank.dry_friction = 0.8
 	crank.reach = 0.08
@@ -258,7 +259,7 @@ func _controls() -> void:
 
 	# VALVES: open at 0, shut a turn and a half clockwise
 	for n in ["mv_valve_a", "mv_valve_b"]:
-		var v := _rotary(n, RotaryGrab.Mode.WHEEL, 0.09)
+		var v := _rotary(n, RotaryGrab.Mode.WHEEL, 0.094)
 		v.limited = true
 		v.min_turns = -1.5
 		v.max_turns = 0.0
@@ -280,8 +281,8 @@ func _controls() -> void:
 	pump.add_child(arm)
 	pump.arm_node = arm
 	pump.arm = Vector3(0, 0, -0.35)
-	pump.min_degrees = -26.0
-	pump.max_degrees = 32.0
+	pump.min_degrees = -28.0
+	pump.max_degrees = 30.0
 	pump.start_value = 0.0
 	pump.handle_a = Vector3(-0.07, 0, 0)
 	pump.handle_b = Vector3(0.07, 0, 0)
@@ -291,7 +292,7 @@ func _controls() -> void:
 	pump.global_position = pm.global_position if pm else Vector3(0, 1.0, 1.05)
 	if pm:
 		# modelled level: angle zero
-		pump.set_value(26.0 / 58.0)
+		pump.set_value(28.0 / 58.0)
 		arm.basis = Basis.IDENTITY
 		_hang(pm, arm)
 		pump.set_value(0.0)
@@ -366,7 +367,7 @@ func _effects() -> void:
 		var pm := ParticleProcessMaterial.new()
 		pm.direction = Vector3.UP
 		pm.spread = 13.0
-		pm.initial_velocity_min = 2.2
+		pm.initial_velocity_min = 1.8
 		pm.initial_velocity_max = 4.2
 		pm.gravity = Vector3(0, -9.0, 0)
 		pm.scale_min = 0.5
@@ -586,11 +587,11 @@ func _lights(dt: float) -> void:
 	var lamp_c := Vector3(1.0, 0.70 + 0.10 * a, 0.36 + 0.16 * a) * a * a * 1.25
 	var want_em := 1.0 if dead or water > 0.3 or battery < 10.0 else 0.0
 	var pulse := 0.55 + 0.45 * sin(_t * 2.6)
-	var em := want_em * (pulse if not dead else 0.42) * 0.8 + 0.006
+	var em := want_em * (pulse * 1.6 if not dead else 1.9 + 0.5 * pulse) + 0.008
 	var glow := (0.25 + 0.75 * volts) * (0.0 if dead else 1.0)
 	RenderingServer.global_shader_parameter_set(&"lamp_col", lamp_c)
 	RenderingServer.global_shader_parameter_set(&"emerg_col", Vector3(1.0, 0.06, 0.03) * em)
-	RenderingServer.global_shader_parameter_set(&"glow_col", Vector3(0.95, 0.86, 0.62) * glow)
+	RenderingServer.global_shader_parameter_set(&"glow_col", Vector3(1.20, 1.06, 0.78) * glow)
 	RenderingServer.global_shader_parameter_set(&"lamp_pos", bulb_pos)
 	RenderingServer.global_shader_parameter_set(&"emerg_pos", _emerg)
 	RenderingServer.global_shader_parameter_set(&"glow_pos", at(-25, 0.70, 1.45))
@@ -606,27 +607,24 @@ func _turn(n: String, deg: float) -> void:
 	m.basis = (m.get_meta(&"rest") as Basis) * Basis(Vector3.BACK, deg_to_rad(-deg))
 
 
-func _dial(which: String, v: float) -> float:
-	var table: Variant = (_meta.get("needles", {}) as Dictionary).get(which)
-	if table is Array and table.size() >= 2:
-		for i in range(1, table.size()):
-			var a: Array = table[i - 1]
-			var b: Array = table[i]
-			if v <= float(b[0]) or i == table.size() - 1:
-				var u := inverse_lerp(float(a[0]), float(b[0]), v)
-				return lerpf(float(a[1]), float(b[1]), clampf(u, 0.0, 1.05))
-	return lerpf(-120.0, 120.0, v / (400.0 if which == "range" else 100.0))
+## Needle angle, clockwise from twelve. Matches the printed faces.
+static func range_deg(m: float) -> float:
+	return -135.0 + 270.0 * sqrt(clampf(m, 0.0, 410.0) / 400.0)
+
+
+static func battery_deg(pct: float) -> float:
+	return -120.0 + 2.4 * clampf(pct, -2.0, 102.0)
 
 
 func _needles(dt: float, brain: CreatureBrain) -> void:
 	var b := 0.0 if dead else battery / 100.0
 	_needle_batt_v += ((b - _needle_batt) * 60.0 - _needle_batt_v * 7.0) * dt
 	_needle_batt += _needle_batt_v * dt
-	_turn("mv_needle_battery", _dial("battery", clampf(_needle_batt, -0.02, 1.02) * 100.0))
+	_turn("mv_needle_battery", battery_deg(_needle_batt * 100.0))
 	var r := clampf(brain.distance / 400.0, 0.0, 1.0) if _range_heard < 7.0 and not dead else 1.0
 	r += sin(_t * 31.0) * 0.004 * (1.0 + shake * 10.0)
 	_needle_range += (r - _needle_range) * minf(1.0, dt * (3.0 if _range_heard < 7.0 else 0.5))
-	_turn("mv_needle_range", _dial("range", _needle_range * 400.0))
+	_turn("mv_needle_range", range_deg(_needle_range * 400.0))
 	_turn("mv_clock_hour", clock_frac * 180.0)
 	_turn("mv_clock_minute", fmod(clock_frac * 6.0, 1.0) * 360.0)
 

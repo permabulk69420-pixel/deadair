@@ -3,15 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cw8gsm5cwogen"
-path="res://.godot/imported/brass_normal.png-b4a2bdd849ac6c2ecc3565b0c784e3af.ctex"
+path.bptc="res://.godot/imported/brass_normal.png-b4a2bdd849ac6c2ecc3565b0c784e3af.bptc.ctex"
+path.astc="res://.godot/imported/brass_normal.png-b4a2bdd849ac6c2ecc3565b0c784e3af.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://textures/brass_normal.png"
-dest_files=["res://.godot/imported/brass_normal.png-b4a2bdd849ac6c2ecc3565b0c784e3af.ctex"]
+dest_files=["res://.godot/imported/brass_normal.png-b4a2bdd849ac6c2ecc3565b0c784e3af.bptc.ctex", "res://.godot/imported/brass_normal.png-b4a2bdd849ac6c2ecc3565b0c784e3af.astc.ctex"]
 
 [params]
 
