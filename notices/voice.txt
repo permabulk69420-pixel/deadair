@@ -1,0 +1,4 @@
+Speech: Kokoro-82M text-to-speech, stock voice "bf_emma" (British English female), processed for radio effect.
+Model and voice licence: Apache License 2.0 (https://huggingface.co/hexgrad/Kokoro-82M).
+Run with kokoro-onnx (MIT) and eSpeak NG phonemiser (GPL-3.0 tool, not shipped with the game).
+No real person's voice was cloned.

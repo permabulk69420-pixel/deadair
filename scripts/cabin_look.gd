@@ -51,7 +51,7 @@ static func apply(root: Node) -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if mi.name.begins_with("scr_") or mi.name.begins_with("glass"):
 			continue
-		var kind := "cabin" if mi.name.begins_with("static_") else ("thing" if mi.name.begins_with("arm_") or mi.name.begins_with("claw_") else "prop")
+		var kind := "cabin" if mi.name.begins_with("static_") and not mi.name.contains("ext") else ("thing" if mi.name.contains("ext") or mi.name.begins_with("arm_") or mi.name.begins_with("claw_") else "prop")
 		for i in mi.mesh.get_surface_count():
 			var src := mi.mesh.surface_get_material(i)
 			mi.set_surface_override_material(i, _mat(surface_of(src.resource_name if src and src.resource_name != "" else String(mi.name)), kind))

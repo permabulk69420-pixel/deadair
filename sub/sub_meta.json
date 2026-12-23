@@ -659,7 +659,11 @@
    "B": "daylight through the bubble"
   },
   "decode": "light_c = tex.c * tex.c * scale",
-  "normalise_gains": {},
+  "normalise_gains": {
+   "R": 0.7610102159214515,
+   "G": 4.490641728316729,
+   "B": 0.9197611513504861
+  },
   "suggested_colours": {
    "R": [
     1.0,

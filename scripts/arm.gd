@@ -71,7 +71,7 @@ func _bend(p: Vector3) -> Vector3:
 	var n := a.normalized()
 	var along := (UPPER * UPPER - FORE * FORE + d * d) / (2.0 * d)
 	var out := sqrt(maxf(UPPER * UPPER - along * along, 0.0))
-	# the elbow hangs out and down
-	var pole := Vector3(0.75, -0.66, 0.1)
+	# elbow up and out, like a digger, where you can see it
+	var pole := Vector3(0.62, 0.78, 0.05)
 	pole = (pole - n * pole.dot(n)).normalized()
 	return SHOULDER + n * along + pole * out

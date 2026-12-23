@@ -89,10 +89,27 @@ func m_wreck() -> void:
 
 func m_hole() -> void:
 	b.lights = true
-	at(Vector3(21.5, -113.4, -280.0), 0)
+	at(Vector3(21.5, -110.4, -279.0), 0)
 	jump("hole")
 	tick(0.8)
 	await shoot("hole", 0, -34)
+	await shoot("hole_l", -60, -40)
+	await shoot("hole_r", 60, -40)
+	print("piece ", b.global_transform.affine_inverse() * g._at("piece"))
+	at(g._at("piece") + Vector3(0, 0.6, 4.6), 0)
+	tick(0.8)
+	await shoot("hole_near", 0, -22)
+	at(Vector3(21.5, -113.4, -280.0), 0)
+	tick(0.8)
+	await shoot("hole_ll", -50, -50)
+	g.rig.camera.fov = 40
+	at(g._at("piece") + Vector3(0, 0.6, 4.6), 0)
+	tick(0.8)
+	await shoot("piece_zoom", 0, -26)
+	g.rig.camera.fov = 12
+	var pl: Vector3 = b.global_transform.affine_inverse() * g._at("piece") - Vector3(0, 1.6, 0)
+	await shoot("piece_zoom2", rad_to_deg(atan2(pl.x, -pl.z)), rad_to_deg(atan2(pl.y, Vector2(pl.x, pl.z).length())))
+	g.rig.camera.fov = 95
 
 
 func m_seek() -> void:
@@ -169,3 +186,50 @@ func m_near() -> void:
 			if n == 5:
 				break
 	print("passed at ", g.beat_t)
+
+
+func m_start() -> void:
+	at(Vector3(0, -10, 0), 0)
+	jump("drive")
+	tick(1.5)
+	await shoot("start", 0, -6)
+	await shoot("start_down", 0, -40)
+	await shoot("start_up", 0, 45)
+	await shoot("start_left", -60, 0)
+	await shoot("start_right", 60, 0)
+	await shoot("start_back", 180, 0)
+
+
+func m_claw() -> void:
+	at(g._v("urchin_hover", Vector3.ZERO), 0)
+	var u: Vector3 = g._urchin_at()
+	print("urchin in the sub: ", b.global_transform.affine_inverse() * u, " hover ", b.global_position)
+	jump("claw")
+	tick(1.5)
+	await shoot("claw_hover", 0, -18)
+	while id() != "stow":
+		for i in 20:
+			fly(g._urchin_at() + Vector3.UP * 0.2, 0.15, 2.1)
+		local(0, Boat.DRIVE_AT)
+		tick(0.7)
+		reach(func() -> Vector3: return g._urchin_at(), 3.5, func() -> bool: return b.arm.held != null)
+		if clock > 60.0:
+			break
+		if g.facts.has("took_urchin"):
+			break
+	print("picked from ", b.global_transform.affine_inverse() * u, " tip ", b.arm.tip)
+	await shoot("claw_got", 0, -22)
+
+
+func m_sonar() -> void:
+	b.lights = true
+	at(Vector3(10, -100, -245), 50)
+	jump("bones")
+	b.goal = g._at("beacon")
+	b.ping()
+	tick(1.7)
+	await shoot("sonar_a", 0, -30)
+	view.get_camera_3d()
+	g.rig.camera.fov = 28
+	await shoot("sonar_zoom", 0, -43)
+	g.rig.camera.fov = 95

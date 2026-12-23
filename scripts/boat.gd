@@ -344,7 +344,7 @@ func _on_dropped(i: Node3D, in_basket: bool) -> void:
 
 
 func _on_bump(v: float, _n: Vector3, what: int) -> void:
-	sound.event("BUMP", global_transform * Vector3(0, 0.8, -1.0), clampf(v / 5.0, 0.1, 1.0), 0.0 if what == 0 else 0.5)
+	sound.event("BUMP", global_transform * Vector3(0, 0.8, -1.0), clampf(v / 5.0, 0.1, 1.0), 0.0 if what == 0 else 1.0)
 	hull = maxf(0.0, hull - maxf(0.0, v - 2.0) * 3.0)
 	for h in rig.hands:
 		h.pulse(clampf(v / 4.0, 0.1, 1.0), 0.0, 0.12)
@@ -369,7 +369,7 @@ func _light(dt: float) -> void:
 	var day := Vector3(0.55, 1.15, 1.25) * Vector3(exp(y * 0.05), exp(y * 0.028), exp(y * 0.022))
 	G.global_shader_parameter_set(&"day_col", day * 1.5)
 	var dark := 1.0 - clampf(exp(y * 0.02), 0.0, 1.0)
-	G.global_shader_parameter_set(&"cabin_col", Vector3(1.0, 0.72, 0.42) * cabin * _flick * lerpf(0.55, 0.30, dark))
+	G.global_shader_parameter_set(&"cabin_col", Vector3(1.0, 0.72, 0.42) * cabin * _flick * lerpf(0.55, 0.46, dark))
 	G.global_shader_parameter_set(&"glow_col", Vector3(0.45, 0.95, 0.85) * cabin * _flick * 0.8)
 	G.global_shader_parameter_set(&"other", other)
 	G.global_shader_parameter_set(&"other_col", other_col)

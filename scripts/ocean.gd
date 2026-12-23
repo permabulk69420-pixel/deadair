@@ -63,6 +63,8 @@ func thing(kind: String) -> ShaderMaterial:
 	m.set_shader_parameter(&"emit", l[3])
 	m.set_shader_parameter(&"emit_pulse", l[4])
 	m.set_shader_parameter(&"vivid", l[5])
+	if family == "rock" or family == "reef":
+		m.set_shader_parameter(&"world_uv", 0.30)
 	if family == "melt":
 		m.set_shader_parameter(&"tint", Vector3(0.22, 0.23, 0.27))
 	_mats[name_] = m

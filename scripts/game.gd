@@ -20,6 +20,7 @@ var trail: Array[Vector3] = []
 var home := Vector3(0, -10, 0)
 var _nagged := 0
 var _dark := 0.0
+var _soon: Array = []
 var _bump_cool := 0.0
 var _mood := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -95,6 +96,9 @@ func _marks() -> void:
 				set_meta(StringName(n), m)
 				for mi in ([m] if m is MeshInstance3D else []) + m.find_children("*", "MeshInstance3D", true, false):
 					AlienLook.dress(mi, n)
+				if n == "piece":
+					m.scale = Vector3.ONE * 1.5
+					AlienLook.glow(m, 5.0)
 		root.queue_free()
 	_item("recorder", _v("pt_recorder", Vector3(25, -108, -290)), 0.22)
 	_item("piece", _v("pt_piece", Vector3(25, -116, -286)), 0.26)
@@ -143,9 +147,11 @@ func _script() -> void:
 			"until": func() -> bool: return beat_t > 4.0 and not radio.busy()},
 		{"id": "drive", "enter": func() -> void:
 			radio.say("drive1")
+			radio.say("squeeze1")
 			boat.hint("drive"),
-			"until": func() -> bool: return boat.drove > 7.0, "nag": ["drive1b"], "after": 14.0},
+			"until": func() -> bool: return boat.drove > 7.0, "nag": ["drive1b", "squeeze1"], "after": 14.0},
 		{"id": "buoy", "enter": func() -> void:
+			radio.say("turn1")
 			radio.say("drive2")
 			radio.say("buoy1")
 			_lead(1),
@@ -205,8 +211,8 @@ func _script() -> void:
 			boat.hint("knob")
 			boat.goal = _at("beacon"),
 			"until": func() -> bool: return facts.has("pinged"), "nag": ["ping1"], "after": 18.0},
-		{"id": "bones", "enter": func() -> void: pass,
-			"until": func() -> bool: return _to("beacon") < 24.0, "nag": ["ping1", "nag_look"], "after": 45.0, "give_up": 200.0},
+		{"id": "bones", "enter": func() -> void: radio.say("mark1"),
+			"until": func() -> bool: return _to("beacon") < 24.0, "nag": ["mark1", "ping1"], "after": 45.0, "give_up": 200.0},
 		{"id": "beacon", "enter": func() -> void:
 			radio.say("bones1")
 			radio.say("beacon2")
@@ -220,7 +226,7 @@ func _script() -> void:
 			boat.goal = _at("recorder"),
 			"until": func() -> bool: return beat_t > 2.0},
 		{"id": "find", "enter": func() -> void: pass,
-			"until": func() -> bool: return _to("recorder") < 34.0, "nag": ["ping1"], "after": 50.0},
+			"until": func() -> bool: return _to("recorder") < 34.0, "nag": ["mark1", "ping1"], "after": 40.0},
 		{"id": "wreck", "enter": func() -> void:
 			radio.say("wreck1")
 			radio.say("wreck2")
@@ -286,7 +292,10 @@ func _script() -> void:
 		{"id": "home", "enter": func() -> void:
 			beasts.lose()
 			radio.say("home1")
-			boat.goal = home,
+			boat.goal = home
+			# something on the way up: it calls once behind you, and later something kinder answers
+			_later(9.0, func() -> void: sound.event("MACHINE_CALL", beasts.pit, 0.7))
+			_later(20.0, func() -> void: beasts.whale_pass(boat.global_position, boat.yaw)),
 			"until": func() -> bool: return boat.global_position.distance_to(home) < 16.0, "nag": ["buoy1b"], "after": 70.0},
 		{"id": "end", "enter": func() -> void:
 			radio.say("home2"),
@@ -418,8 +427,16 @@ func _process(delta: float) -> void:
 		step(minf(delta, 0.05))
 
 
+func _later(secs: float, what: Callable) -> void:
+	_soon.append([t + secs, what])
+
+
 func step(dt: float) -> void:
 	t += dt
+	for s: Array in _soon.duplicate():
+		if t >= s[0]:
+			_soon.erase(s)
+			(s[1] as Callable).call()
 	beat_t += dt
 	_bump_cool -= dt
 	boat.cabin = move_toward(boat.cabin, 1.0 - _dark, dt * (0.8 if _dark < 0.5 else 1.6))
@@ -440,7 +457,40 @@ func step(dt: float) -> void:
 			radio.say(lines[_nagged % lines.size()])
 			_nagged += 1
 	_notice()
+	_point()
 	_hear(dt)
+
+
+## A small light on whatever she's asked you to pick up.
+var _glint: MeshInstance3D
+
+
+func _point() -> void:
+	if _glint == null:
+		_glint = MeshInstance3D.new()
+		var q := QuadMesh.new()
+		q.size = Vector2.ONE * 2.0
+		_glint.mesh = q
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/glint.gdshader")
+		_glint.material_override = m
+		_glint.extra_cull_margin = 2.0
+		add_child(_glint)
+	var at := Vector3.INF
+	if boat.arm.held == null and beat < beats.size():
+		match beats[beat].id:
+			"sample", "claw", "more":
+				at = _urchin_at()
+			"beacon", "recorder":
+				at = _at(beats[beat].id)
+			"wreck":
+				at = _at("recorder")
+			"hole":
+				at = _at("piece")
+	_glint.visible = at.is_finite()
+	if _glint.visible:
+		_glint.global_position = at
+		(_glint.material_override as ShaderMaterial).set_shader_parameter(&"show", 1.0)
 
 
 func _hear(dt: float) -> void:
@@ -455,7 +505,7 @@ func _hear(dt: float) -> void:
 	sound.loop("AIR", s * Vector3(-0.2, 1.1, 0.5), 1.0, 0.0)
 	sound.loop("SONAR_IDLE", s * Vector3(0, 0.98, -0.6), 0.5 * c)
 	sound.loop("THRUSTER", s * Vector3(0, 0.6, 1.4), clampf(boat.wish.length() * 0.9, 0.0, 1.0) * c, clampf(-boat.wish.z + absf(boat.wish.y) * 0.5 + absf(boat.wish.x) * 0.3, -1.0, 1.0), clampf(boat.strain * 2.0, 0.0, 1.0))
-	sound.loop("WATER_RUSH", s * Vector3(0, 1.4, -1.2), clampf(boat.speed() / Sub.AHEAD, 0.0, 1.0), clampf(boat.speed() / Sub.AHEAD, 0.0, 1.0))
+	sound.loop("WATER_RUSH", s * Vector3(0, 1.4, -1.2), 0.65 * clampf(boat.speed() / Sub.AHEAD, 0.0, 1.0), clampf(boat.speed() / Sub.AHEAD, 0.0, 1.0))
 	sound.loop("ARM_SERVO", s * boat.arm.tip, clampf(boat.arm.moving * 0.5, 0.0, 1.0) * c, clampf(boat.arm.moving * 0.4, 0.0, 1.0))
 	sound.loop("RADIO_LINE", s * Vector3(0.3, 1.9, 0.2), 0.35 if radio.now != "" and not radio.now in ["back1", "back2", "hide1", "go1"] else 0.0)
 	var dread := clampf((boat.depth() - 40.0) / 90.0, 0.0, 1.0)

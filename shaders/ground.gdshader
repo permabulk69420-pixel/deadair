@@ -23,7 +23,7 @@ void fragment() {
 	float dist = length(wpos - cam);
 	vec3 n = normalize(wn);
 	// project from the side the ground faces most: one sample, not three
-	vec3 an = abs(n);
+	vec3 an = abs(normalize(cross(dFdy(wpos), dFdx(wpos))));
 	vec2 uv = an.y > 0.62 ? wpos.xz : (an.x > an.z ? wpos.zy : wpos.xy);
 	vec3 tx = an.y > 0.62 ? vec3(1, 0, 0) : (an.x > an.z ? vec3(0, 0, 1) : vec3(1, 0, 0));
 	vec3 ty = an.y > 0.62 ? vec3(0, 0, 1) : vec3(0, 1, 0);

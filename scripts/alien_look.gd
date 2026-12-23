@@ -22,6 +22,8 @@ static func dress(mi: MeshInstance3D, what: String) -> void:
 				m.set_shader_parameter(slot + "_tex", load(p))
 		m.set_shader_parameter(&"growth_amt", 0.0)
 		m.set_shader_parameter(&"metallic", 0.85 if set_ in ["alien", "steel"] else 0.0)
+		if what == "piece":
+			m.set_shader_parameter(&"tint", Vector3(0.16, 0.17, 0.20))
 		if set_ == "alien":
 			m.set_shader_parameter(&"emit", seam)
 			m.set_shader_parameter(&"emit_pulse", 0.35)

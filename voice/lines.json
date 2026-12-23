@@ -1,202 +1,214 @@
 {
  "radio1": {
   "text": "Morning. Marlow here, up on the ship. How's the view?",
-  "seconds": 2.752
+  "seconds": 2.702
  },
  "drive1": {
   "text": "Left hand first. Take hold of the handle, and push it where you want to go.",
-  "seconds": 4.624
+  "seconds": 4.574
  },
  "drive1b": {
   "text": "The handle by your left hand. Grab it, and push forward.",
-  "seconds": 3.859
+  "seconds": 3.809
  },
  "drive2": {
   "text": "Lovely. Up and down work the same way. Lift it, and you'll rise.",
-  "seconds": 3.692
+  "seconds": 3.642
  },
  "buoy1": {
   "text": "See the yellow lights? Follow those. They'll take you down to the edge.",
-  "seconds": 4.966
+  "seconds": 4.916
  },
  "buoy1b": {
   "text": "Look for a yellow light, and head for it.",
-  "seconds": 2.267
+  "seconds": 2.217
  },
  "shallows1": {
   "text": "Take your time through here. It's the only pretty part.",
-  "seconds": 3.679
+  "seconds": 3.629
  },
  "sample1": {
   "text": "While you're there, I could use one of those glowing urchins. Right hand works the claw.",
-  "seconds": 5.004
+  "seconds": 4.954
  },
  "sample1b": {
   "text": "Take the handle by your right hand. The arm outside does whatever you do.",
-  "seconds": 4.689
+  "seconds": 4.639
  },
  "sample2": {
   "text": "Just touch it with the claw. It'll hold on by itself.",
-  "seconds": 3.699
+  "seconds": 3.649
  },
  "sample3": {
   "text": "Now bring it back over the basket, and let go.",
-  "seconds": 2.557
+  "seconds": 2.507
  },
  "sample_ok": {
   "text": "Perfect. That's lunch money.",
-  "seconds": 2.439
+  "seconds": 2.389
  },
  "whale1": {
   "text": "Oh. Look up. Quick, look up.",
-  "seconds": 1.827
+  "seconds": 1.777
  },
  "whale2": {
   "text": "Never gets old, does it?",
-  "seconds": 1.652
+  "seconds": 1.602
  },
  "edge1": {
   "text": "That's the edge. It drops about eighty metres from here. Straight over, and down.",
-  "seconds": 5.646
+  "seconds": 5.596
  },
  "lights1": {
   "text": "It'll get dark fast. There's a pull above your head for the lights.",
-  "seconds": 3.427
+  "seconds": 4.841
  },
  "lights1b": {
   "text": "Above your head. Reach up, and pull.",
-  "seconds": 2.934
+  "seconds": 2.884
  },
  "job1": {
   "text": "You're looking for the Halcyon. Went down in March, all hands. We want her recorder. It's an orange box.",
-  "seconds": 5.417
+  "seconds": 5.367
  },
  "ping1": {
   "text": "Can't see a thing? Hit the big knob in the middle. Sonar'll show you what's there.",
-  "seconds": 4.032
+  "seconds": 3.982
  },
  "wreck1": {
   "text": "There she is.",
-  "seconds": 1.157
+  "seconds": 1.107
  },
  "wreck2": {
   "text": "The recorder should be in the back half, near the top. Mind the edges.",
-  "seconds": 4.204
+  "seconds": 4.154
  },
  "recorder1": {
   "text": "That's it. That's the one. Get it in the basket.",
-  "seconds": 4.036
+  "seconds": 3.986
  },
  "recorder_ok": {
   "text": "Good work. Before you come up, have a look at the hull for me. They said she hit something.",
-  "seconds": 5.331
+  "seconds": 5.281
  },
  "hole1": {
   "text": "That's not right. That hole goes the wrong way. Something came up through her.",
-  "seconds": 5.241
+  "seconds": 5.191
  },
  "piece1": {
   "text": "What's that? Down in the hole. The black thing. Can you reach it?",
-  "seconds": 3.212
+  "seconds": 3.162
  },
  "piece2": {
   "text": "That isn't part of the ship.",
-  "seconds": 1.707
+  "seconds": 1.657
  },
  "dead1": {
   "text": "Your lights just went. Can you hear me? Don't",
-  "seconds": 3.715
+  "seconds": 3.505
  },
  "back1": {
   "text": "There you are.",
-  "seconds": 1.275
+  "seconds": 1.225
  },
  "back2": {
   "text": "Stay still. Leave the lights off. It's looking for what you've got.",
-  "seconds": 6.02
+  "seconds": 5.97
  },
  "hide1": {
   "text": "Not yet.",
-  "seconds": 1.15
+  "seconds": 1.1
  },
  "go1": {
   "text": "Now. Go. Follow the yellow lights home.",
-  "seconds": 4.89
+  "seconds": 4.84
  },
  "home1": {
   "text": "There you are! You've been off the air for nine minutes. I couldn't reach you at all.",
-  "seconds": 5.226
+  "seconds": 5.176
  },
  "home2": {
   "text": "What do you mean, I told you to stay still?",
-  "seconds": 2.237
+  "seconds": 2.187
  },
  "nag_look": {
   "text": "Have a look around. No rush.",
-  "seconds": 1.897
+  "seconds": 1.847
  },
  "nag_far": {
   "text": "You're drifting off a bit. The lights are behind you.",
-  "seconds": 3.404
+  "seconds": 3.354
  },
  "bump1": {
   "text": "Careful. That's the only glass you've got.",
-  "seconds": 2.999
+  "seconds": 2.949
  },
  "air_low": {
   "text": "Air's getting low. Start thinking about home.",
-  "seconds": 3.334
+  "seconds": 3.354
  },
  "sample_more": {
   "text": "Two more of those, if you don't mind.",
-  "seconds": 2.022
+  "seconds": 1.972
  },
  "beacon1": {
   "text": "Small detour first. I lost a beacon down there, by the old whale bones. Fetch it, and I'll buy you a beer.",
-  "seconds": 6.836
+  "seconds": 6.786
  },
  "bones1": {
   "text": "Look at the size of her. She'll feed this whole patch for fifty years.",
-  "seconds": 4.199
+  "seconds": 4.149
  },
  "beacon2": {
   "text": "There, it's blinking. Grab it with the claw.",
-  "seconds": 2.472
+  "seconds": 2.422
  },
  "beacon_ok": {
   "text": "Got it. I owe you a beer.",
-  "seconds": 2.354
+  "seconds": 2.304
  },
  "wreckway1": {
   "text": "Right. The Halcyon. Keep the bones behind you, and follow the sonar.",
-  "seconds": 4.856
+  "seconds": 4.806
  },
  "find_manta": {
   "text": "Mantas. Keep still, and they'll come and have a look at you.",
-  "seconds": 2.932
+  "seconds": 2.882
  },
  "find_turtle": {
   "text": "Hello, old girl. She's been here longer than I have.",
-  "seconds": 3.037
+  "seconds": 2.987
  },
  "find_jelly": {
   "text": "Jellies. Go right through the middle of them. They can't hurt you in there.",
-  "seconds": 4.781
+  "seconds": 4.731
  },
  "find_deepjelly": {
   "text": "Those red ones light up when they're frightened. Same as us, I suppose.",
-  "seconds": 4.414
+  "seconds": 4.364
  },
  "find_squid": {
   "text": "Squid. Nosy things. They'll follow you for a bit.",
-  "seconds": 3.981
+  "seconds": 3.931
  },
  "find_arch": {
   "text": "Through the arch, if you're feeling brave.",
-  "seconds": 2.202
+  "seconds": 2.282
  },
  "hover1": {
   "text": "You can let go of everything, you know. She'll just hang there.",
-  "seconds": 3.047
+  "seconds": 2.997
+ },
+ "squeeze1": {
+  "text": "Squeeze to hold on. Let go, and she'll stop by herself.",
+  "seconds": 3.819
+ },
+ "turn1": {
+  "text": "Push it sideways, and you'll turn.",
+  "seconds": 1.817
+ },
+ "mark1": {
+  "text": "The bright mark on it is where you're headed.",
+  "seconds": 2.232
  }
 }

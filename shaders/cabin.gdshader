@@ -43,7 +43,8 @@ void fragment() {
 	float rough = clamp(orm.g * rough_mul * mix(1.0, 0.75, edge), 0.12, 1.0);
 	float metal = max(metallic, edge * 0.8) * 0.9;
 	vec3 L = texture(lightmap, UV2).rgb;
-	L = L * L * lm_scale;
+	// stored as a square root; read back a little softer than that, so the corners aren't pits
+	L = pow(L, vec3(1.35)) * vec3(1.7, 2.0, 1.5) * lm_scale + vec3(0.010, 0.004, 0.030);
 	vec3 cam = (sub_inv * INV_VIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
 	vec3 v = normalize(cam - lpos);
 	vec3 l0 = normalize(vec3(0.0, 2.3, 0.35) - lpos);
