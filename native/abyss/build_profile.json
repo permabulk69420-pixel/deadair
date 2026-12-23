@@ -1,0 +1,3 @@
+{
+  "enabled_classes": ["AudioFrame", "Engine", "OS", "AudioServer", "AudioStream", "AudioStreamPlayback"]
+}

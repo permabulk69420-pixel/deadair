@@ -1,0 +1,6 @@
+*.o
+*.os
+*.obj
+.sconsign*
+.sconf_temp/
+__pycache__/

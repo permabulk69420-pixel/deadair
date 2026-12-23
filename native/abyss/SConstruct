@@ -1,0 +1,34 @@
+#!/usr/bin/env python
+# usage: GODOT_CPP=/path/to/godot-cpp scons platform=linux|android target=template_debug|template_release arch=...
+# Object files go to $ABYSS_BUILD_DIR (default ~/.cache/abyss-build), never into the repo.
+import os
+
+godot_cpp = ARGUMENTS.get("godot_cpp", os.environ.get("GODOT_CPP", ""))
+if not godot_cpp or not os.path.isfile(os.path.join(godot_cpp, "SConstruct")):
+    print("abyss: set GODOT_CPP (or godot_cpp=...) to a godot-cpp checkout")
+    Exit(1)
+build_dir = os.path.abspath(ARGUMENTS.get("build_dir", os.environ.get("ABYSS_BUILD_DIR", os.path.expanduser("~/.cache/abyss-build"))))
+os.makedirs(build_dir, exist_ok=True)
+SConsignFile(os.path.join(build_dir, "sconsign"))
+
+ARGUMENTS.setdefault("build_profile", File("build_profile.json").abspath)
+env = SConscript(os.path.join(godot_cpp, "SConstruct"), exports={"api_version": "4.6"})
+env = env.Clone()
+
+# the audio code is always fully optimised, debug template or not
+flags = [f for f in env["CCFLAGS"] if not str(f).startswith("-O")]
+env.Replace(CCFLAGS=flags)
+env.Append(CCFLAGS=["-O3", "-ffast-math", "-fno-finite-math-only"])
+env.Append(CPPPATH=[Dir("core").abspath, Dir("src").abspath])
+
+if env["platform"] == "android":
+    env.Append(LINKFLAGS=["-Wl,-z,max-page-size=16384", "-static-libstdc++", "-Wl,--exclude-libs,ALL"])
+if env["target"] == "template_release":
+    env.Append(LINKFLAGS=["-s"])
+
+obj_dir = os.path.join(build_dir, "abyss" + env["suffix"])
+VariantDir(obj_dir, "src", duplicate=0)
+sources = [os.path.join(obj_dir, f) for f in ["abyss_stream.cpp", "register_types.cpp"]]
+
+out = "../../addons/abyss/libabyss{}{}".format(env["suffix"], env["SHLIBSUFFIX"])
+Default(env.SharedLibrary(out, source=sources))
